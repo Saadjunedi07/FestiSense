@@ -19,6 +19,7 @@ class Zone:
     map_y_pct: float
     accessibility_notes: str = ""
     diversion_active: bool = False
+    version: int = 1
 
 
 @dataclass(frozen=True)
@@ -41,6 +42,7 @@ class Incident:
     reported_at: datetime
     timeline: list[dict] = field(default_factory=list)
     resolution_notes: str = ""
+    version: int = 1
 
 
 @dataclass(frozen=True)

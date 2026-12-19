@@ -5,4 +5,7 @@ __pycache__/
 .env
 coverage.xml
 htmlcov/
-
+# Temporary DynamoDB diagnostics and backups
+check_*.py
+dynamodb-key.json
+**/dynamodb_repository_backup.py
