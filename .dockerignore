@@ -1,0 +1,12 @@
+Visitor-facing application/
+**/design/
+**/.aistudio/
+**/node_modules/
+**/.venv/
+**/__pycache__/
+**/.pytest_cache/
+**/dist/
+**/.env
+**/.env.*
+!**/.env.example
+**/.git/

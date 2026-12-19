@@ -1,0 +1,158 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-on-surface: #dce2f8;
+  --color-on-primary-fixed-variant: #003ea8;
+  --color-on-primary: #002a78;
+  --color-on-surface-variant: #c3c6d7;
+  --color-surface-container-highest: #2e3545;
+  --color-primary-container: #2563eb;
+  --color-secondary-fixed-dim: #4cd7f6;
+  --color-on-tertiary: #00354a;
+  --color-surface-tint: #b4c5ff;
+  --color-background: #0c1322;
+  --color-on-secondary-fixed-variant: #004e5c;
+  --color-outline: #8d90a0;
+  --color-inverse-primary: #0053db;
+  --color-inverse-surface: #dce2f8;
+  --color-on-background: #dce2f8;
+  --color-tertiary: #7bd0ff;
+  --color-surface-dim: #0c1322;
+  --color-surface-container-lowest: #070e1d;
+  --color-error: #ffb4ab;
+  --color-surface-bright: #32394a;
+  --color-tertiary-container: #00759f;
+  --color-surface-container-low: #151b2b;
+  --color-on-error: #690005;
+  --color-tertiary-fixed: #c4e7ff;
+  --color-secondary-container: #03b5d3;
+  --color-surface-container: #191f2f;
+  --color-on-tertiary-fixed-variant: #004c69;
+  --color-on-error-container: #ffdad6;
+  --color-outline-variant: #434655;
+  --color-on-primary-container: #eeefff;
+  --color-primary-fixed: #dbe1ff;
+  --color-on-tertiary-fixed: #001e2c;
+  --color-secondary-fixed: #acedff;
+  --color-tertiary-fixed-dim: #7bd0ff;
+  --color-error-container: #93000a;
+  --color-on-primary-fixed: #00174b;
+  --color-surface-variant: #2e3545;
+  --color-secondary: #4cd7f6;
+  --color-primary: #b4c5ff;
+  --color-surface-container-high: #232a3a;
+  --color-on-secondary-fixed: #001f26;
+  --color-on-secondary-container: #00424e;
+  --color-on-secondary: #003640;
+  --color-on-tertiary-container: #e1f2ff;
+  --color-surface: #0c1322;
+  --color-inverse-on-surface: #293041;
+  --color-primary-fixed-dim: #b4c5ff;
+
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-background);
+    color: var(--color-on-background);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+.icon-filled {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.icon-outline {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Type scale utilities matching Stitch design specs */
+.text-display-xl {
+  font-size: 40px;
+  line-height: 48px;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+.text-display-lg {
+  font-size: 32px;
+  line-height: 40px;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+.text-headline-lg {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+}
+.text-headline-md {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 500;
+}
+.text-headline-sm {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+}
+.text-body-lg {
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 400;
+}
+.text-body-md {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
+.text-body-sm {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+}
+.text-label-md {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.04em;
+  font-weight: 500;
+}
+.text-label-sm {
+  font-size: 11px;
+  line-height: 14px;
+  letter-spacing: 0.04em;
+  font-weight: 500;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse,
+  .animate-ping,
+  .animate-bounce {
+    animation: none !important;
+  }
+}

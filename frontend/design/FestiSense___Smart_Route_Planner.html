@@ -1,0 +1,405 @@
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FestiSense - Smart Route Planner</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-fixed-dim": "#b4c5ff",
+            "on-primary": "#002a78",
+            "surface-container-highest": "#2e3545",
+            "secondary-fixed-dim": "#4cd7f6",
+            "on-surface": "#dce2f8",
+            "primary-container": "#2563eb",
+            "surface-container-low": "#151b2b",
+            "on-tertiary-fixed": "#001e2c",
+            "surface-tint": "#b4c5ff",
+            "on-tertiary-fixed-variant": "#004c69",
+            "secondary-container": "#03b5d3",
+            "error-container": "#93000a",
+            "outline": "#8d90a0",
+            "on-error": "#690005",
+            "background": "#0c1322",
+            "primary-fixed": "#dbe1ff",
+            "secondary-fixed": "#acedff",
+            "on-secondary-fixed": "#001f26",
+            "on-background": "#dce2f8",
+            "on-secondary-fixed-variant": "#004e5c",
+            "on-primary-container": "#eeefff",
+            "primary": "#b4c5ff",
+            "surface-container": "#191f2f",
+            "on-secondary-container": "#00424e",
+            "inverse-primary": "#0053db",
+            "on-secondary": "#003640",
+            "tertiary-fixed": "#c4e7ff",
+            "error": "#ffb4ab",
+            "surface-container-lowest": "#070e1d",
+            "tertiary": "#7bd0ff",
+            "on-surface-variant": "#c3c6d7",
+            "inverse-on-surface": "#293041",
+            "surface-bright": "#32394a",
+            "on-tertiary": "#00354a",
+            "on-primary-fixed-variant": "#003ea8",
+            "surface": "#0c1322",
+            "surface-variant": "#2e3545",
+            "on-error-container": "#ffdad6",
+            "on-primary-fixed": "#00174b",
+            "outline-variant": "#434655",
+            "secondary": "#4cd7f6",
+            "surface-dim": "#0c1322",
+            "on-tertiary-container": "#e1f2ff",
+            "surface-container-high": "#232a3a",
+            "inverse-surface": "#dce2f8",
+            "tertiary-fixed-dim": "#7bd0ff",
+            "tertiary-container": "#00759f"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "margin": "2rem",
+            "gutter": "1.5rem",
+            "space-xl": "2.5rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "body-lg": ["Inter"],
+            "headline-lg": ["Inter"],
+            "display-xl": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-md": ["Inter"],
+            "headline-sm": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "display-lg": ["Inter"]
+          },
+          "fontSize": {
+            "body-lg": ["15px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+            "display-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "500" }],
+            "headline-sm": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+            "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased min-h-screen flex flex-col">
+<!-- SideNavBar -->
+<aside class="flex flex-col w-64 h-full fixed left-0 top-0 z-40 p-space-md bg-surface-container dark:bg-surface-container border-r border-outline-variant">
+<div class="flex items-center gap-space-sm px-space-xs py-space-sm mb-space-md">
+<div class="w-9 h-9 rounded-xl bg-primary-container flex items-center justify-center text-on-primary-container font-headline-md">
+<span class="material-symbols-outlined">smart_toy</span>
+</div>
+<div>
+<h1 class="text-headline-md font-headline-md font-bold text-primary dark:text-primary-fixed">FestiSense</h1>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Command Center</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-1 overflow-y-auto">
+<a class="flex items-center gap-space-md px-space-md py-space-sm text-on-surface-variant hover:text-on-surface rounded-xl hover:bg-surface-variant transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-body-md font-body-md">Overview</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-space-sm text-on-surface-variant hover:text-on-surface rounded-xl hover:bg-surface-variant transition-all duration-200" href="#">
+<span class="material-symbols-outlined">map</span>
+<span class="text-body-md font-body-md">Live Crowd Map</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-space-sm text-on-surface-variant hover:text-on-surface rounded-xl hover:bg-surface-variant transition-all duration-200" href="#">
+<span class="material-symbols-outlined">trending_up</span>
+<span class="text-body-md font-body-md">Crowd Prediction</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-space-sm bg-primary-container text-on-primary-container font-semibold rounded-xl scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">navigation</span>
+<span class="text-body-md font-body-md">Smart Route Planner</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-space-sm text-on-surface-variant hover:text-on-surface rounded-xl hover:bg-surface-variant transition-all duration-200" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="text-body-md font-body-md">AI Festival Agent</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-space-sm text-on-surface-variant hover:text-on-surface rounded-xl hover:bg-surface-variant transition-all duration-200" href="#">
+<span class="material-symbols-outlined">warning</span>
+<span class="text-body-md font-body-md">Incident Management</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-space-sm text-on-surface-variant hover:text-on-surface rounded-xl hover:bg-surface-variant transition-all duration-200" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="text-body-md font-body-md">Analytics & Reports</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-space-sm text-on-surface-variant hover:text-on-surface rounded-xl hover:bg-surface-variant transition-all duration-200" href="#">
+<span class="material-symbols-outlined">notifications</span>
+<span class="text-body-md font-body-md">Notifications</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-space-sm text-on-surface-variant hover:text-on-surface rounded-xl hover:bg-surface-variant transition-all duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-body-md font-body-md">Settings</span>
+</a>
+</nav>
+<div class="pt-space-md border-t border-outline-variant flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest bg-cover bg-center" data-alt="Operator avatar showing a professional command center controller in modern dark attire with subtle rim lighting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCI-qyPagoOHn6SBIKFRsvpR2CknUqkUH-CG-f56MupIg5Lw72FgpKkiC50hHRFgkY2Ut1weAR0Nrd3NvmTd1liZEZpGGY3diw3sWAn3ecVlv_ogOSoprFwJYsWs5b8DzQKm_vBpSYXz5jXfKviiEfXGi_7mDYtFXOkUsU1FaTtreVuKH95ADBq1YHgYYvV7vjl-e1S0rbdo5mqKOKbgAS_FqtW19r6jltpl1zey-Y')"></div>
+<div class="overflow-hidden">
+<p class="text-body-md font-semibold truncate">Operator Avatar</p>
+<span class="inline-flex items-center gap-1 text-label-sm text-secondary">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span> SYSTEM ONLINE
+        </span>
+</div>
+</div>
+</aside>
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 left-64 z-30 flex justify-between items-center w-auto px-space-lg py-space-md bg-surface dark:bg-surface border-b border-outline-variant">
+<div class="flex items-center gap-space-md">
+<button class="text-on-surface-variant hover:text-on-surface p-1 rounded-lg hover:bg-surface-variant transition-all">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h2 class="text-headline-md font-headline-md font-bold text-on-surface dark:text-on-surface">Winter Wonderland Festival - North Pole Zone</h2>
+</div>
+<div class="flex items-center gap-space-md">
+<span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-label-sm font-label-sm flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">verified</span> LIVE ROUTING ACTIVE
+      </span>
+<button class="relative p-2 rounded-xl text-on-surface-variant hover:bg-surface-variant transition-all">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-error"></span>
+</button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-64 mt-16 p-space-xl flex-1 flex flex-col gap-space-lg bg-background">
+<!-- Header Section -->
+<div class="flex flex-col gap-space-xs">
+<h3 class="text-headline-lg font-headline-lg text-on-surface">Smart Route Planner</h3>
+<p class="text-body-md text-on-surface-variant">Dynamic AI pedestrian routing, bottleneck avoidance, and crowd-optimized pathfinding</p>
+</div>
+<!-- Main Grid Layout (2 Columns) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- Left Column: Map & Route Controls (7 Cols) -->
+<div class="lg:col-span-7 flex flex-col gap-space-lg">
+<!-- Interactive Festival Map Container -->
+<div class="bg-surface-container-low rounded-xl border border-outline-variant p-space-md flex flex-col gap-space-md relative overflow-hidden">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary">map</span>
+<span class="text-headline-sm font-headline-sm">Interactive Festival Map & Telemetry</span>
+</div>
+<div class="flex gap-2">
+<span class="px-2.5 py-1 bg-surface-variant text-label-sm rounded-lg border border-outline-variant">Node View</span>
+<span class="px-2.5 py-1 bg-primary-container text-on-primary-container text-label-sm rounded-lg">Heatmap Overlay</span>
+</div>
+</div>
+<!-- Map Canvas Simulation -->
+<div class="relative w-full h-[380px] rounded-xl bg-surface-container-highest bg-cover bg-center overflow-hidden border border-outline-variant flex items-center justify-center" data-alt="High-tech interactive tactical map of the North Pole winter festival zone showing glowing cyan pedestrian trails, density heat zones in deep blue and purple, and numbered nodes connecting main attractions like the Ice Rink and Food Court." data-location="North Pole Festival Grounds" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCEqNmuFVLHf9D29rsh9gE_zqp1ytcb18v9A3t9LxrxNN_uU97eWITDhcT4XCdmN-niNE8nVgLYhOpQp2xlBFrwMKApX0ASKodMUxRN6xgbo2KztZD6nFgFv5xYC0KTEE8IiPMtT1i8ikQ6AhXxPUBvuRlJSyGIRa-f6OPMPILzpc_tLz1jzPho4XYUtUskKGJjZ7BqKu_7IekFePdtR2bphh77eIz9v500oWb23-s')">
+<!-- Simulated Map Overlays / Nodes -->
+<div class="absolute inset-0 bg-background/40 backdrop-blur-[1px]"></div>
+<!-- Node Pin 1 -->
+<div class="absolute top-12 left-16 flex flex-col items-center group cursor-pointer">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shadow-lg border-2 border-surface animate-bounce">
+<span class="material-symbols-outlined text-[18px]">trip_origin</span>
+</div>
+<span class="bg-surface/90 px-2 py-0.5 rounded text-label-sm font-semibold mt-1 border border-outline-variant">Main Gate MP-01</span>
+</div>
+<!-- Node Pin 2 (Destination) -->
+<div class="absolute bottom-16 right-20 flex flex-col items-center group cursor-pointer">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shadow-lg border-2 border-surface">
+<span class="material-symbols-outlined text-[18px]">flag</span>
+</div>
+<span class="bg-surface/90 px-2 py-0.5 rounded text-label-sm font-semibold mt-1 border border-outline-variant">Ice Rink & Stage</span>
+</div>
+<!-- Congestion Alert Marker -->
+<div class="absolute top-28 right-36 flex flex-col items-center">
+<div class="px-2 py-1 rounded bg-error-container text-on-error-container text-label-sm font-bold flex items-center gap-1 shadow-lg">
+<span class="material-symbols-outlined text-[14px]">warning</span> 116% Capacity
+              </div>
+</div>
+<!-- SVG Path Lines simulating routing -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none">
+<path class="animate-pulse" d="M 90 60 Q 200 150 350 280" fill="none" stroke="#2563eb" stroke-dasharray="6 4" stroke-width="4"></path>
+<path d="M 90 70 Q 150 250 340 290" fill="none" opacity="0.6" stroke="#06b6d4" stroke-width="3"></path>
+</svg>
+</div>
+<!-- Quick Filters Bar -->
+<div class="flex items-center justify-between gap-space-sm pt-2">
+<div class="flex items-center gap-2">
+<span class="text-label-sm text-on-surface-variant font-label-sm">Quick Filters:</span>
+<button class="px-3 py-1 rounded-lg bg-surface-variant text-label-sm hover:bg-surface-bright transition-all">Avoid Food Court</button>
+<button class="px-3 py-1 rounded-lg bg-surface-variant text-label-sm hover:bg-surface-bright transition-all">Wide Corridors</button>
+<button class="px-3 py-1 rounded-lg bg-surface-variant text-label-sm hover:bg-surface-bright transition-all">Step-Free</button>
+</div>
+<span class="text-label-sm text-secondary">Updated real-time</span>
+</div>
+</div>
+<!-- Route Planning & Preferences Panel -->
+<div class="bg-surface-container-low rounded-xl border border-outline-variant p-space-md flex flex-col gap-space-md">
+<h4 class="text-headline-sm font-headline-sm">Route Parameters & Preferences</h4>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div class="flex flex-col gap-1.5">
+<label class="text-label-sm text-on-surface-variant font-label-sm">START LOCATION</label>
+<div class="flex items-center gap-space-sm bg-surface-container-high px-space-md py-2.5 rounded-xl border border-outline-variant">
+<span class="material-symbols-outlined text-primary">my_location</span>
+<span class="text-body-md font-semibold">Main Gate MP-01 (North Terminal)</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-label-sm text-on-surface-variant font-label-sm">DESTINATION</label>
+<div class="flex items-center gap-space-sm bg-surface-container-high px-space-md py-2.5 rounded-xl border border-outline-variant">
+<span class="material-symbols-outlined text-secondary">sports_hockey</span>
+<span class="text-body-md font-semibold">Aurora Ice Rink & Main Stage</span>
+</div>
+</div>
+</div>
+<!-- Visitor Preferences Toggles -->
+<div class="flex flex-col gap-space-xs pt-2">
+<span class="text-label-sm text-on-surface-variant font-label-sm">OPTIMIZATION PROFILE</span>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+<label class="flex items-center gap-2 p-2.5 rounded-xl bg-primary-container text-on-primary-container border border-primary cursor-pointer">
+<input checked="" class="text-primary focus:ring-0" name="preference" type="radio"/>
+<span class="text-label-sm font-semibold">Fastest Route</span>
+</label>
+<label class="flex items-center gap-2 p-2.5 rounded-xl bg-surface-container-high text-on-surface border border-outline-variant cursor-pointer hover:bg-surface-variant">
+<input class="text-primary focus:ring-0" name="preference" type="radio"/>
+<span class="text-label-sm">Least Crowded</span>
+</label>
+<label class="flex items-center gap-2 p-2.5 rounded-xl bg-surface-container-high text-on-surface border border-outline-variant cursor-pointer hover:bg-surface-variant">
+<input class="text-primary focus:ring-0" name="preference" type="radio"/>
+<span class="text-label-sm">Accessibility</span>
+</label>
+<label class="flex items-center gap-2 p-2.5 rounded-xl bg-surface-container-high text-on-surface border border-outline-variant cursor-pointer hover:bg-surface-variant">
+<input class="text-primary focus:ring-0" name="preference" type="radio"/>
+<span class="text-label-sm">Family-friendly</span>
+</label>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Route Comparison & AI Explanation (5 Cols) -->
+<div class="lg:col-span-5 flex flex-col gap-space-lg">
+<!-- Route Alternative Cards Header -->
+<div class="flex justify-between items-center">
+<h4 class="text-headline-sm font-headline-sm">AI Route Alternatives</h4>
+<span class="text-label-sm text-on-surface-variant">3 options calculated</span>
+</div>
+<!-- Route Card 1 (Recommended) -->
+<div class="bg-surface-container-low rounded-xl border-2 border-primary p-space-md flex flex-col gap-space-md relative shadow-lg">
+<div class="absolute -top-3 right-4 px-3 py-0.5 bg-primary-container text-on-primary-container text-label-sm rounded-full font-bold">
+            Recommended by AI
+          </div>
+<div class="flex justify-between items-start">
+<div>
+<span class="text-label-sm text-primary font-semibold">OPTION A • OPTIMIZED SPEED</span>
+<h5 class="text-headline-md font-headline-md mt-0.5">Express Northern Loop</h5>
+</div>
+<div class="text-right">
+<span class="text-headline-md font-headline-md text-secondary">12m</span>
+<p class="text-label-sm text-on-surface-variant">Est. Time</p>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-2 py-2 border-y border-outline-variant">
+<div>
+<p class="text-label-sm text-on-surface-variant">Distance</p>
+<p class="text-body-md font-semibold">850m</p>
+</div>
+<div>
+<p class="text-label-sm text-on-surface-variant">Congested Zones</p>
+<p class="text-body-md font-semibold text-secondary">0 Zones</p>
+</div>
+<div>
+<p class="text-label-sm text-on-surface-variant">Crowd Exposure</p>
+<p class="text-body-md font-semibold text-primary">Low (18%)</p>
+</div>
+</div>
+<div class="flex items-center gap-2 text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">accessible</span>
+<span>Ramp access included • Zero stair obstacles</span>
+</div>
+</div>
+<!-- Route Card 2 (Least Crowded) -->
+<div class="bg-surface-container-low rounded-xl border border-outline-variant p-space-md flex flex-col gap-space-md opacity-90 hover:opacity-100 transition-all">
+<div class="flex justify-between items-start">
+<div>
+<span class="text-label-sm text-secondary font-semibold">OPTION B • LOW DENSITY</span>
+<h5 class="text-headline-md font-headline-md mt-0.5">Scenic Pine Alley Path</h5>
+</div>
+<div class="text-right">
+<span class="text-headline-md font-headline-md text-on-surface">16m</span>
+<p class="text-label-sm text-on-surface-variant">Est. Time</p>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-2 py-2 border-y border-outline-variant">
+<div>
+<p class="text-label-sm text-on-surface-variant">Distance</p>
+<p class="text-body-md font-semibold">1,120m</p>
+</div>
+<div>
+<p class="text-label-sm text-on-surface-variant">Congested Zones</p>
+<p class="text-body-md font-semibold text-secondary">0 Zones</p>
+</div>
+<div>
+<p class="text-label-sm text-on-surface-variant">Crowd Exposure</p>
+<p class="text-body-md font-semibold text-secondary">Minimal (5%)</p>
+</div>
+</div>
+</div>
+<!-- Route Card 3 (Accessible) -->
+<div class="bg-surface-container-low rounded-xl border border-outline-variant p-space-md flex flex-col gap-space-md opacity-80 hover:opacity-100 transition-all">
+<div class="flex justify-between items-start">
+<div>
+<span class="text-label-sm text-outline font-semibold">OPTION C • FULLY ACCESSIBLE</span>
+<h5 class="text-headline-md font-headline-md mt-0.5">Central Concourse Wide-Lane</h5>
+</div>
+<div class="text-right">
+<span class="text-headline-md font-headline-md text-on-surface">19m</span>
+<p class="text-label-sm text-on-surface-variant">Est. Time</p>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-2 py-2 border-y border-outline-variant">
+<div>
+<p class="text-label-sm text-on-surface-variant">Distance</p>
+<p class="text-body-md font-semibold">950m</p>
+</div>
+<div>
+<p class="text-label-sm text-on-surface-variant">Congested Zones</p>
+<p class="text-body-md font-semibold text-error">1 Zone</p>
+</div>
+<div>
+<p class="text-label-sm text-on-surface-variant">Crowd Exposure</p>
+<p class="text-body-md font-semibold text-outline">Moderate</p>
+</div>
+</div>
+</div>
+<!-- AI Route Explanation Box -->
+<div class="bg-surface-container rounded-xl border border-primary/40 p-space-md flex flex-col gap-space-sm bg-gradient-to-br from-surface-container to-surface-container-high">
+<div class="flex items-center gap-2 text-primary font-semibold">
+<span class="material-symbols-outlined text-[20px]">smart_toy</span>
+<span class="text-body-md">AI Decision Rationale</span>
+</div>
+<p class="text-body-sm text-on-surface-variant leading-relaxed">
+            Route A bypasses the Gingerbread Food Court bottleneck currently experiencing 116% capacity surge, saving an estimated 4 minutes of queue time while guaranteeing uninterrupted pedestrian flow.
+          </p>
+</div>
+<!-- Action Button -->
+<button class="w-full py-3.5 px-space-md bg-primary-container text-on-primary-container rounded-xl font-semibold text-body-md flex items-center justify-center gap-2 shadow-lg hover:bg-inverse-primary transition-all duration-200 cursor-pointer">
+<span class="material-symbols-outlined">broadcast_on_home</span>
+<span>Dispatch Route Guidance to Operator / Broadcast to Sector Nodes</span>
+</button>
+</div>
+</div>
+</main>
+</body></html>

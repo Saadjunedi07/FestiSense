@@ -1,0 +1,370 @@
+<html class="dark"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FestiSense - Accessibility Mode</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "on-surface": "#dce2f8",
+          "on-primary-fixed-variant": "#003ea8",
+          "on-primary": "#002a78",
+          "on-surface-variant": "#c3c6d7",
+          "surface-container-highest": "#2e3545",
+          "primary-container": "#2563eb",
+          "secondary-fixed-dim": "#4cd7f6",
+          "on-tertiary": "#00354a",
+          "surface-tint": "#b4c5ff",
+          "background": "#0c1322",
+          "on-secondary-fixed-variant": "#004e5c",
+          "outline": "#8d90a0",
+          "inverse-primary": "#0053db",
+          "inverse-surface": "#dce2f8",
+          "on-background": "#dce2f8",
+          "tertiary": "#7bd0ff",
+          "surface-dim": "#0c1322",
+          "surface-container-lowest": "#070e1d",
+          "error": "#ffb4ab",
+          "surface-bright": "#32394a",
+          "tertiary-container": "#00759f",
+          "surface-container": "#191f2f",
+          "on-tertiary-fixed-variant": "#004c69",
+          "on-error-container": "#ffdad6",
+          "outline-variant": "#434655",
+          "on-primary-container": "#eeefff",
+          "primary-fixed": "#dbe1ff",
+          "on-tertiary-fixed": "#001e2c",
+          "secondary-fixed": "#acedff",
+          "tertiary-fixed-dim": "#7bd0ff",
+          "error-container": "#93000a",
+          "on-primary-fixed": "#00174b",
+          "surface-variant": "#2e3545",
+          "secondary": "#4cd7f6",
+          "primary": "#b4c5ff",
+          "surface-container-high": "#232a3a",
+          "on-secondary-fixed": "#001f26",
+          "on-secondary-container": "#00424e",
+          "on-secondary": "#003640",
+          "on-tertiary-container": "#e1f2ff",
+          "surface": "#0c1322",
+          "inverse-on-surface": "#293041",
+          "primary-fixed-dim": "#b4c5ff"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.125rem",
+          "lg": "0.25rem",
+          "xl": "0.5rem",
+          "full": "0.75rem"
+        },
+        "spacing": {
+          "margin": "2rem",
+          "space-lg": "1.5rem",
+          "space-md": "1rem",
+          "space-xl": "2.5rem",
+          "space-sm": "0.5rem",
+          "space-xs": "0.25rem",
+          "gutter": "1.5rem"
+        },
+        "fontFamily": {
+          "body-lg": ["Inter"],
+          "label-sm": ["Inter"],
+          "headline-sm": ["Inter"],
+          "display-xl": ["Inter"],
+          "headline-md": ["Inter"],
+          "body-md": ["Inter"],
+          "label-md": ["Inter"],
+          "body-sm": ["Inter"],
+          "display-lg": ["Inter"],
+          "headline-lg": ["Inter"]
+        },
+        "fontSize": {
+          "body-lg": ["15px", {"lineHeight": "24px", "fontWeight": "400"}],
+          "label-sm": ["11px", {"lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+          "headline-sm": ["16px", {"lineHeight": "24px", "fontWeight": "500"}],
+          "display-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+          "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "500"}],
+          "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+          "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+          "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+          "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+          "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+        }
+      }
+    }
+  }
+</script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface text-primary dark:text-primary flex justify-between items-center w-full px-4 h-16 sticky top-0 z-40">
+<div class="flex items-center gap-3">
+<button class="text-on-surface p-2 hover:bg-surface-variant rounded-xl transition-all duration-200">
+<span class="material-symbols-outlined text-2xl">menu</span>
+</button>
+<span class="text-headline-md font-headline-md font-extrabold text-on-surface dark:text-on-surface">FestiSense</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="bg-secondary-container text-on-secondary-container text-label-md font-label-md px-3 py-1.5 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">accessible</span>
+        Accessibility Mode
+      </span>
+<button class="text-on-surface p-2 hover:bg-surface-variant rounded-xl transition-all duration-200">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">accessibility</span>
+</button>
+</div>
+</header>
+<!-- Main Content Container -->
+<main class="max-w-7xl mx-auto px-4 md:px-8 py-6 space-y-6">
+<!-- Welcome / Status Banner -->
+<section class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/30 relative overflow-hidden">
+<div class="absolute right-0 top-0 w-96 h-full opacity-10 bg-gradient-to-l from-secondary to-transparent pointer-events-none"></div>
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-1">Accessibility Command Center</h1>
+<p class="font-body-md text-on-surface-variant">Real-time telemetry for step-free routes, sensory maps, and barrier-free facilities.</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="bg-surface-container-high px-4 py-3 rounded-xl border border-outline-variant/50 text-center">
+<span class="block font-label-sm text-on-surface-variant">Active Elevators</span>
+<span class="font-headline-md text-secondary font-bold">14 / 14 Operational</span>
+</div>
+<div class="bg-surface-container-high px-4 py-3 rounded-xl border border-outline-variant/50 text-center">
+<span class="block font-label-sm text-on-surface-variant">Quiet Zones</span>
+<span class="font-headline-md text-tertiary font-bold">4 Open Near You</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Grid Layout for Bento / Dashboard -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Left Column: Step-Free Route Selector & Low-Sensory Pathways -->
+<div class="lg:col-span-2 space-y-6">
+<!-- Step-Free Route Selector Card -->
+<div class="bg-surface-container p-6 rounded-xl border border-outline-variant/30 shadow-md">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">map</span>
+              Step-Free Route Selector
+            </h2>
+<span class="text-label-md font-label-md bg-primary-container text-on-primary-container px-3 py-1 rounded-full">Optimized for Mobility</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+<div class="bg-surface-container-high p-4 rounded-xl border border-outline-variant/40">
+<label class="block font-label-md text-on-surface-variant mb-1">Starting Point</label>
+<div class="flex items-center justify-between bg-surface-container-lowest p-3 rounded-xl border border-outline-variant/20">
+<span class="font-body-lg text-on-surface font-medium">Main Gate Entrance A</span>
+<span class="material-symbols-outlined text-secondary">my_location</span>
+</div>
+</div>
+<div class="bg-surface-container-high p-4 rounded-xl border border-outline-variant/40">
+<label class="block font-label-md text-on-surface-variant mb-1">Destination Stage</label>
+<div class="flex items-center justify-between bg-surface-container-lowest p-3 rounded-xl border border-outline-variant/20">
+<span class="font-body-lg text-on-surface font-medium">Main Amphitheater Stage</span>
+<span class="material-symbols-outlined text-tertiary">flag</span>
+</div>
+</div>
+</div>
+<!-- Route Options List -->
+<div class="space-y-3">
+<div class="bg-surface-container-high p-4 rounded-xl border-2 border-secondary flex items-center justify-between cursor-pointer hover:bg-surface-bright transition-all">
+<div class="flex items-start gap-3">
+<div class="bg-secondary-container text-on-secondary-container p-3 rounded-xl">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">accessible</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-on-surface">Paved Plaza &amp; Elevator Bypass Route</h3>
+<p class="font-body-sm text-on-surface-variant">0 stairs, 1 incline ramp (4% grade), elevator fully active.</p>
+</div>
+</div>
+<div class="text-right">
+<span class="block font-headline-sm text-secondary font-bold">6 mins</span>
+<span class="font-label-sm text-on-surface-variant">450m distance</span>
+</div>
+</div>
+<div class="bg-surface-container-high p-4 rounded-xl border border-outline-variant/30 flex items-center justify-between cursor-pointer hover:bg-surface-bright transition-all">
+<div class="flex items-start gap-3">
+<div class="bg-surface-container text-on-surface-variant p-3 rounded-xl">
+<span class="material-symbols-outlined text-2xl">route</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-on-surface">Low-Sensory Garden Pathway</h3>
+<p class="font-body-sm text-on-surface-variant">Avoids heavy bass speaker zones, shaded timber decking.</p>
+</div>
+</div>
+<div class="text-right">
+<span class="block font-headline-sm text-on-surface font-bold">9 mins</span>
+<span class="font-label-sm text-on-surface-variant">620m distance</span>
+</div>
+</div>
+</div>
+<!-- Touch-friendly Large Controls -->
+<div class="mt-6 flex flex-col sm:flex-row gap-3">
+<button class="flex-1 bg-primary-container text-on-primary-container py-4 px-6 rounded-xl font-headline-sm font-bold flex items-center justify-center gap-2 hover:opacity-90 active:scale-[0.98] transition-all shadow-lg">
+<span class="material-symbols-outlined text-xl">navigation</span>
+              Start Guided Navigation
+            </button>
+<button class="bg-surface-container-highest text-on-surface py-4 px-6 rounded-xl font-headline-sm font-medium flex items-center justify-center gap-2 hover:bg-surface-bright active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-xl">volume_up</span>
+              Audio Cues On
+            </button>
+</div>
+</div>
+<!-- Less Crowded Low-Sensory Pathways & Quiet Zones -->
+<div class="bg-surface-container p-6 rounded-xl border border-outline-variant/30 shadow-md">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">spa</span>
+              Low-Sensory Pathways &amp; Quiet Zones
+            </h2>
+<span class="text-label-md font-label-md bg-tertiary-container text-on-tertiary-container px-3 py-1 rounded-full">Calm Environment</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="bg-surface-container-high p-4 rounded-xl border border-outline-variant/30 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-headline-sm text-on-surface font-semibold">North Garden Retreat</span>
+<span class="bg-emerald-500/20 text-emerald-300 text-label-sm px-2 py-0.5 rounded">Very Quiet (38 dB)</span>
+</div>
+<p class="font-body-sm text-on-surface-variant mb-4">Acoustic dampening canopies installed. Low lighting and seating available.</p>
+</div>
+<div class="flex items-center justify-between pt-3 border-t border-outline-variant/20">
+<span class="font-label-sm text-on-surface-variant">120m away</span>
+<button class="bg-surface-container text-secondary px-3 py-1.5 rounded-lg text-label-md font-label-md hover:bg-secondary-container hover:text-on-secondary-container transition-all">Direct Route</button>
+</div>
+</div>
+<div class="bg-surface-container-high p-4 rounded-xl border border-outline-variant/30 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-headline-sm text-on-surface font-semibold">East Oasis Lounge</span>
+<span class="bg-emerald-500/20 text-emerald-300 text-label-sm px-2 py-0.5 rounded">Quiet (45 dB)</span>
+</div>
+<p class="font-body-sm text-on-surface-variant mb-4">Designated sensory breakout room with weighted blankets and dim lighting.</p>
+</div>
+<div class="flex items-center justify-between pt-3 border-t border-outline-variant/20">
+<span class="font-label-sm text-on-surface-variant">250m away</span>
+<button class="bg-surface-container text-secondary px-3 py-1.5 rounded-lg text-label-md font-label-md hover:bg-secondary-container hover:text-on-secondary-container transition-all">Direct Route</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Accessible Entrances & Restrooms Status -->
+<div class="space-y-6">
+<!-- Accessible Entrances List -->
+<div class="bg-surface-container p-6 rounded-xl border border-outline-variant/30 shadow-md">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">door_sliding</span>
+              Accessible Entrances
+            </h2>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Ramp &amp; Elevator Status</span>
+</div>
+<div class="space-y-3">
+<div class="bg-surface-container-high p-3.5 rounded-xl border border-outline-variant/30 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 rounded-full bg-emerald-400"></div>
+<div>
+<h3 class="font-headline-sm text-on-surface">Gate A - Main Entrance</h3>
+<p class="font-label-sm text-on-surface-variant">Ramp: 100% Clear • Elevator: Operational</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary text-xl">check_circle</span>
+</div>
+<div class="bg-surface-container-high p-3.5 rounded-xl border border-outline-variant/30 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 rounded-full bg-emerald-400"></div>
+<div>
+<h3 class="font-headline-sm text-on-surface">Gate B - East Concourse</h3>
+<p class="font-label-sm text-on-surface-variant">Ramp: 100% Clear • Lift: Operational</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary text-xl">check_circle</span>
+</div>
+<div class="bg-surface-container-high p-3.5 rounded-xl border border-outline-variant/30 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 rounded-full bg-amber-400"></div>
+<div>
+<h3 class="font-headline-sm text-on-surface">Gate C - VIP Terrace Lift</h3>
+<p class="font-label-sm text-on-surface-variant">Ramp: Moderate Slope • Wait: ~2m</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-amber-400 text-xl">info</span>
+</div>
+</div>
+</div>
+<!-- Nearby Accessible Restrooms -->
+<div class="bg-surface-container p-6 rounded-xl border border-outline-variant/30 shadow-md">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">wc</span>
+              Accessible Restrooms
+            </h2>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Queue status</span>
+</div>
+<div class="space-y-3">
+<div class="bg-surface-container-high p-4 rounded-xl border border-outline-variant/30 flex items-center justify-between">
+<div>
+<h3 class="font-headline-sm text-on-surface">Central Pavilion Restrooms</h3>
+<p class="font-body-sm text-on-surface-variant">Automatic doors, grab rails, adult changing table.</p>
+<div class="mt-2 flex items-center gap-2">
+<span class="bg-emerald-500/20 text-emerald-300 text-label-sm px-2 py-0.5 rounded">Short Wait (2 mins)</span>
+<span class="font-label-sm text-on-surface-variant">80m away</span>
+</div>
+</div>
+<button class="bg-surface-container p-3 rounded-xl text-secondary hover:bg-secondary-container hover:text-on-secondary-container transition-all">
+<span class="material-symbols-outlined">directions</span>
+</button>
+</div>
+<div class="bg-surface-container-high p-4 rounded-xl border border-outline-variant/30 flex items-center justify-between">
+<div>
+<h3 class="font-headline-sm text-on-surface">Stage North Facility</h3>
+<p class="font-body-sm text-on-surface-variant">Spacious turning radius, emergency pull cords.</p>
+<div class="mt-2 flex items-center gap-2">
+<span class="bg-amber-500/20 text-amber-300 text-label-sm px-2 py-0.5 rounded">Moderate Wait (6 mins)</span>
+<span class="font-label-sm text-on-surface-variant">160m away</span>
+</div>
+</div>
+<button class="bg-surface-container p-3 rounded-xl text-secondary hover:bg-secondary-container hover:text-on-secondary-container transition-all">
+<span class="material-symbols-outlined">directions</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Fixed bottom navigation bar with Access active) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface-container dark:bg-surface-container shadow-md">
+<!-- Home (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-secondary dark:hover:text-secondary transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-2xl">home</span>
+<span class="text-label-sm font-label-sm mt-1">Home</span>
+</a>
+<!-- Navigate (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-secondary dark:hover:text-secondary transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-2xl">map</span>
+<span class="text-label-sm font-label-sm mt-1">Navigate</span>
+</a>
+<!-- Access (ACTIVE) -->
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary-container text-on-secondary-container dark:text-on-secondary-container rounded-xl p-2 transition-all duration-200 scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">accessible</span>
+<span class="text-label-sm font-label-sm mt-1 font-bold">Access</span>
+</a>
+<!-- AI Guide (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-secondary dark:hover:text-secondary transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-2xl">smart_toy</span>
+<span class="text-label-sm font-label-sm mt-1">AI Guide</span>
+</a>
+</nav>
+</body></html>

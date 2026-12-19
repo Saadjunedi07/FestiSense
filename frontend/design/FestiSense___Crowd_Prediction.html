@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FestiSense - Crowd Prediction</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-container": "#eeefff",
+            "surface-dim": "#0c1322",
+            "error": "#ffb4ab",
+            "surface-container-highest": "#2e3545",
+            "tertiary-fixed-dim": "#7bd0ff",
+            "primary-fixed-dim": "#b4c5ff",
+            "tertiary": "#7bd0ff",
+            "error-container": "#93000a",
+            "outline": "#8d90a0",
+            "on-surface": "#dce2f8",
+            "on-tertiary": "#00354a",
+            "inverse-on-surface": "#293041",
+            "secondary-fixed-dim": "#4cd7f6",
+            "tertiary-fixed": "#c4e7ff",
+            "on-tertiary-fixed-variant": "#004c69",
+            "on-primary-fixed-variant": "#003ea8",
+            "on-error": "#690005",
+            "secondary-fixed": "#acedff",
+            "primary": "#b4c5ff",
+            "primary-container": "#2563eb",
+            "on-tertiary-fixed": "#001e2c",
+            "on-secondary-fixed": "#001f26",
+            "inverse-primary": "#0053db",
+            "on-background": "#dce2f8",
+            "on-secondary": "#003640",
+            "on-secondary-container": "#00424e",
+            "tertiary-container": "#00759f",
+            "outline-variant": "#434655",
+            "surface": "#0c1322",
+            "on-primary": "#002a78",
+            "surface-tint": "#b4c5ff",
+            "on-error-container": "#ffdad6",
+            "surface-container-low": "#151b2b",
+            "surface-container-lowest": "#070e1d",
+            "surface-variant": "#2e3545",
+            "surface-container-high": "#232a3a",
+            "inverse-surface": "#dce2f8",
+            "primary-fixed": "#dbe1ff",
+            "surface-bright": "#32394a",
+            "on-secondary-fixed-variant": "#004e5c",
+            "secondary": "#4cd7f6",
+            "on-primary-fixed": "#00174b",
+            "background": "#0c1322",
+            "surface-container": "#191f2f",
+            "on-surface-variant": "#c3c6d7",
+            "secondary-container": "#03b5d3",
+            "on-tertiary-container": "#e1f2ff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "gutter": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "margin": "2rem",
+            "space-xl": "2.5rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "display-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-md": ["Inter"],
+            "label-md": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-sm": ["Inter"],
+            "headline-lg": ["Inter"],
+            "display-xl": ["Inter"],
+            "label-sm": ["Inter"]
+          },
+          "fontSize": {
+            "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "body-lg": ["15px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-sm": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+            "display-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased min-h-screen flex">
+<!-- SideNavBar -->
+<aside class="flex flex-col w-64 h-full fixed left-0 top-0 z-40 p-space-md bg-surface-container dark:bg-surface-container border-r border-outline-variant">
+<div class="flex items-center gap-space-sm px-space-sm py-space-md mb-space-md">
+<div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center text-on-primary-container font-headline-md font-bold">FS</div>
+<div>
+<h1 class="font-headline-md text-primary dark:text-primary-fixed font-bold">FestiSense</h1>
+<p class="font-label-sm text-on-surface-variant">Command Center</p>
+</div>
+</div>
+<nav class="flex flex-col gap-space-xs overflow-y-auto flex-1 pr-1">
+<a class="flex items-center gap-space-md px-space-md py-space-sm text-on-surface-variant hover:text-on-surface rounded-xl hover:bg-surface-variant" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="font-label-md">Overview</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-space-sm text-on-surface-variant hover:text-on-surface rounded-xl hover:bg-surface-variant" href="#">
+<span class="material-symbols-outlined text-[20px]">map</span>
+<span class="font-label-md">Live Crowd Map</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-space-sm bg-primary-container text-on-primary-container font-semibold rounded-xl" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">trending_up</span>
+<span class="font-label-md">Crowd Prediction</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-space-sm text-on-surface-variant hover:text-on-surface rounded-xl hover:bg-surface-variant" href="#">
+<span class="material-symbols-outlined text-[20px]">navigation</span>
+<span class="font-label-md">Smart Route Planner</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-space-sm text-on-surface-variant hover:text-on-surface rounded-xl hover:bg-surface-variant" href="#">
+<span class="material-symbols-outlined text-[20px]">smart_toy</span>
+<span class="font-label-md">AI Festival Agent</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-space-sm text-on-surface-variant hover:text-on-surface rounded-xl hover:bg-surface-variant" href="#">
+<span class="material-symbols-outlined text-[20px]">warning</span>
+<span class="font-label-md">Incident Management</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-space-sm text-on-surface-variant hover:text-on-surface rounded-xl hover:bg-surface-variant" href="#">
+<span class="material-symbols-outlined text-[20px]">bar_chart</span>
+<span class="font-label-md">Analytics &amp; Reports</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-space-sm text-on-surface-variant hover:text-on-surface rounded-xl hover:bg-surface-variant" href="#">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="font-label-md">Notifications</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-space-sm text-on-surface-variant hover:text-on-surface rounded-xl hover:bg-surface-variant" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-label-md">Settings</span>
+</a>
+</nav>
+<div class="pt-space-md mt-auto border-t border-outline-variant flex items-center gap-space-sm">
+<img class="w-9 h-9 rounded-full object-cover" data-alt="A professional operator avatar portrait of an operations manager wearing a headset, looking focused in a high-tech dark control room environment illuminated by ambient blue monitors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZcxd6q6AK85gTJXe5q0ewEWTK2dY0vBkdfZTOifB8M_Kne0Sz3lkHtnJaxTq0_xb2yWBi1IvWleqXoKCd4juJpq_sGIe5TjUAcEe5HmvdbBlD_tHrn-KkmemrvefO5dzvuR9Ik4HVI2zDQjUPDBy-Z2V8ZFuYcTtaBpPRVrvgX2vQQFos0K-f0fegG7lmSsPg04dd_5TGXQ-1VDlEzmz47qG7qPBMEk4Yh6Vj0Uo"/>
+<div class="overflow-hidden">
+<p class="font-body-sm font-semibold truncate">Operator Alpha</p>
+<p class="font-label-sm text-secondary truncate">Sector 4 Lead</p>
+</div>
+</div>
+</aside>
+<!-- Main Wrapper -->
+<div class="flex-1 ml-64 flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-space-lg py-space-md max-w-full bg-surface dark:bg-surface border-b border-outline-variant sticky top-0 z-30">
+<div class="flex items-center gap-space-md">
+<span class="material-symbols-outlined text-primary cursor-pointer hover:opacity-80">menu</span>
+<h2 class="text-headline-md font-headline-md font-semibold text-on-surface dark:text-on-surface">Winter Wonderland Festival - North Pole Zone</h2>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-space-xs bg-surface-container px-space-sm py-1 rounded-full border border-outline-variant">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-label-sm text-secondary font-semibold">SYSTEM ONLINE</span>
+</div>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-outline text-[18px]">search</span>
+<input class="bg-surface-container-low border border-outline-variant rounded-xl pl-9 pr-space-md py-1.5 text-body-sm text-on-surface focus:outline-none focus:border-primary w-64" placeholder="Search sectors, zones..." type="text"/>
+</div>
+<button class="relative p-2 rounded-xl bg-surface-container hover:bg-surface-variant text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-1 right-1 w-4 h-4 bg-primary-container text-on-primary-container font-label-sm rounded-full flex items-center justify-center text-[10px] font-bold">3</span>
+</button>
+</div>
+</header>
+<!-- Page Content Canvas -->
+<main class="flex-1 p-space-lg flex flex-col gap-space-lg bg-background">
+<!-- Page Header & Controls Bar -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div>
+<h1 class="font-headline-lg font-bold text-on-surface">Crowd Intelligence &amp; Prediction</h1>
+<p class="font-body-sm text-on-surface-variant mt-1">Machine learning telemetry forecasting and visitor flow projection for Winter Wonderland</p>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm">
+<!-- Prediction Horizon Selector -->
+<div class="flex bg-surface-container p-1 rounded-xl border border-outline-variant">
+<button class="px-space-md py-1.5 rounded-lg text-body-sm font-medium text-on-surface-variant hover:text-on-surface transition-all">15 min</button>
+<button class="px-space-md py-1.5 rounded-lg text-body-sm font-medium bg-primary-container text-on-primary-container shadow-sm">30 min</button>
+<button class="px-space-md py-1.5 rounded-lg text-body-sm font-medium text-on-surface-variant hover:text-on-surface transition-all">60 min</button>
+</div>
+<!-- Festival Zone Selector -->
+<div class="relative">
+<select class="bg-surface-container border border-outline-variant text-on-surface text-body-sm rounded-xl px-space-md py-2 pr-10 focus:outline-none focus:border-primary appearance-none cursor-pointer">
+<option>All Zones / North Pole Main &amp; Ice Rink</option>
+<option>North Pole Main Entrance</option>
+<option>Christmas Market &amp; Village</option>
+<option>Gingerbread Food Court</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-outline pointer-events-none text-[20px]">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Top Metrics / Overview Cards (4 cards) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Card 1 -->
+<div class="bg-surface-container p-space-md rounded-xl border border-outline-variant flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-on-surface-variant uppercase tracking-wider">Model Confidence</span>
+<span class="material-symbols-outlined text-secondary text-[20px]">verified</span>
+</div>
+<div class="mt-space-md">
+<h3 class="font-headline-lg text-on-surface font-bold">94.2% <span class="text-secondary text-body-sm font-normal">High Accuracy</span></h3>
+<p class="font-body-sm text-on-surface-variant mt-1">Confidence interval ±3.5%, based on historical RFID + real-time optical flow.</p>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container p-space-md rounded-xl border border-outline-variant flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-on-surface-variant uppercase tracking-wider">Peak Arrival Window</span>
+<span class="material-symbols-outlined text-primary text-[20px]">schedule</span>
+</div>
+<div class="mt-space-md">
+<h3 class="font-headline-lg text-on-surface font-bold">18:00 - 18:45 <span class="text-body-sm font-normal text-on-surface-variant">EST</span></h3>
+<p class="font-body-sm text-secondary mt-1">Projected influx surge of +4,500 visitors.</p>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container p-space-md rounded-xl border border-outline-variant flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-on-surface-variant uppercase tracking-wider">Critical Risk Zones</span>
+<span class="material-symbols-outlined text-error text-[20px]">warning</span>
+</div>
+<div class="mt-space-md">
+<h3 class="font-headline-lg text-error font-bold">2 Zones</h3>
+<p class="font-body-sm text-on-surface-variant mt-1">Main Entrance &amp; Gingerbread Food Court projected to reach &gt;90% capacity.</p>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container p-space-md rounded-xl border border-outline-variant flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-on-surface-variant uppercase tracking-wider">AI Mitigation Status</span>
+<span class="material-symbols-outlined text-tertiary text-[20px]">smart_toy</span>
+</div>
+<div class="mt-space-md">
+<h3 class="font-headline-lg text-on-surface font-bold">3 Routes Diverted</h3>
+<p class="font-body-sm text-tertiary mt-1">Automated balancing active across sector nodes.</p>
+</div>
+</div>
+</div>
+<!-- Main Content Area Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-space-lg">
+<!-- Left / Center Column (2 spans) -->
+<div class="lg:col-span-2 flex flex-col gap-space-lg">
+<!-- Chart Card -->
+<div class="bg-surface-container p-space-lg rounded-xl border border-outline-variant">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm mb-space-md">
+<div>
+<h3 class="font-headline-md font-semibold text-on-surface">Occupancy Timeline &amp; Predictive Inflow Forecast</h3>
+<p class="font-body-sm text-on-surface-variant">Real-time telemetry convergence against neural simulation vectors</p>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="w-3 h-3 rounded-full bg-primary-container"></span>
+<span class="font-label-sm text-on-surface-variant">Actual (Past)</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-on-surface-variant">Forecast (Next 30m)</span>
+</div>
+</div>
+</div>
+<!-- SVG Line Chart Mock -->
+<div class="h-64 w-full relative flex items-end pt-space-md">
+<!-- Background Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none opacity-20">
+<div class="border-b border-outline w-full"></div>
+<div class="border-b border-outline w-full"></div>
+<div class="border-b border-outline w-full"></div>
+<div class="border-b border-outline w-full"></div>
+</div>
+<!-- SVG Visual Graph -->
+<svg class="absolute inset-0 w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 600 200">
+<!-- Confidence Interval Shading -->
+<path d="M 400 120 Q 450 60 550 40 L 550 100 Q 450 120 400 150 Z" fill="#06B6D4" opacity="0.15"></path>
+<!-- Historical Line (Solid Blue #2563EB) -->
+<path d="M 50 150 Q 150 130 250 100 T 400 90" fill="none" stroke="#2563EB" stroke-width="3"></path>
+<!-- Forecast Line (Cyan #06B6D4) -->
+<path d="M 400 90 Q 470 50 550 70" fill="none" stroke="#06B6D4" stroke-dasharray="6,4" stroke-width="3"></path>
+<!-- Now Marker Point -->
+<circle cx="400" cy="90" fill="#06B6D4" r="5"></circle>
+</svg>
+<!-- X-Axis Timestamps -->
+<div class="w-full flex justify-between text-label-sm text-on-surface-variant z-10 pt-2 border-t border-outline-variant">
+<span>-60m</span>
+<span>-30m</span>
+<span class="text-secondary font-bold">Now (17:30)</span>
+<span>+15m</span>
+<span>+30m</span>
+</div>
+</div>
+</div>
+<!-- Zone-Wise Congestion Forecast Table -->
+<div class="bg-surface-container rounded-xl border border-outline-variant overflow-hidden">
+<div class="px-space-lg py-space-md border-b border-outline-variant flex items-center justify-between">
+<div>
+<h3 class="font-headline-md font-semibold text-on-surface">Zone-Wise Congestion Forecast</h3>
+<p class="font-body-sm text-on-surface-variant">Live telemetry and predictive load balancing per sector</p>
+</div>
+<span class="font-label-sm bg-surface-variant text-on-surface px-space-sm py-1 rounded-lg">5 Active Zones Monitored</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant text-label-sm text-on-surface-variant bg-surface-container-low">
+<th class="px-space-lg py-3 font-medium">Zone Name</th>
+<th class="px-space-md py-3 font-medium">Current Occupancy</th>
+<th class="px-space-md py-3 font-medium">Max Capacity</th>
+<th class="px-space-md py-3 font-medium">Predicted (30m)</th>
+<th class="px-space-md py-3 font-medium">Status Badge</th>
+<th class="px-space-lg py-3 font-medium">AI Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant text-body-sm">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-variant/50 transition-colors">
+<td class="px-space-lg py-space-md font-medium text-on-surface">Main Entrance</td>
+<td class="px-space-md py-space-md">78%</td>
+<td class="px-space-md py-space-md text-on-surface-variant">5,000</td>
+<td class="px-space-md py-space-md text-secondary font-semibold">91%</td>
+<td class="px-space-md py-space-md">
+<span class="px-2 py-0.5 rounded-full text-label-sm bg-amber-500/10 text-amber-400 border border-amber-500/20">High Congestion</span>
+</td>
+<td class="px-space-lg py-space-md text-primary font-medium hover:underline cursor-pointer">Divert Gate B</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-variant/50 transition-colors">
+<td class="px-space-lg py-space-md font-medium text-on-surface">Christmas Market</td>
+<td class="px-space-md py-space-md">68%</td>
+<td class="px-space-md py-space-md text-on-surface-variant">8,000</td>
+<td class="px-space-md py-space-md text-secondary font-semibold">74%</td>
+<td class="px-space-md py-space-md">
+<span class="px-2 py-0.5 rounded-full text-label-sm bg-blue-500/10 text-blue-400 border border-blue-500/20">Moderate</span>
+</td>
+<td class="px-space-lg py-space-md text-on-surface-variant">Monitoring</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-variant/50 transition-colors bg-error/5">
+<td class="px-space-lg py-space-md font-medium text-on-surface flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-error animate-ping"></span>
+                      Gingerbread Food Court
+                    </td>
+<td class="px-space-md py-space-md text-error font-semibold">116%</td>
+<td class="px-space-md py-space-md text-on-surface-variant">3,500</td>
+<td class="px-space-md py-space-md text-error font-bold">124%</td>
+<td class="px-space-md py-space-md">
+<span class="px-2 py-0.5 rounded-full text-label-sm bg-error/20 text-error border border-error/30 font-semibold">Critical Overload</span>
+</td>
+<td class="px-space-lg py-space-md text-error font-medium hover:underline cursor-pointer">Re-route Queues</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-variant/50 transition-colors">
+<td class="px-space-lg py-space-md font-medium text-on-surface">Ice Skating Area</td>
+<td class="px-space-md py-space-md">96%</td>
+<td class="px-space-md py-space-md text-on-surface-variant">4,200</td>
+<td class="px-space-md py-space-md text-secondary font-semibold">98%</td>
+<td class="px-space-md py-space-md">
+<span class="px-2 py-0.5 rounded-full text-label-sm bg-amber-500/10 text-amber-400 border border-amber-500/20">Warning</span>
+</td>
+<td class="px-space-lg py-space-md text-primary font-medium hover:underline cursor-pointer">Cap Entry</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-variant/50 transition-colors">
+<td class="px-space-lg py-space-md font-medium text-on-surface">Family Zone</td>
+<td class="px-space-md py-space-md">47%</td>
+<td class="px-space-md py-space-md text-on-surface-variant">6,000</td>
+<td class="px-space-md py-space-md text-secondary font-semibold">52%</td>
+<td class="px-space-md py-space-md">
+<span class="px-2 py-0.5 rounded-full text-label-sm bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Optimal</span>
+</td>
+<td class="px-space-lg py-space-md text-on-surface-variant">Normal</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Right Column (1 span) -->
+<div class="flex flex-col gap-space-lg">
+<!-- Predicted Congestion Alerts & AI Explanation Panel -->
+<div class="bg-surface-container p-space-lg rounded-xl border border-outline-variant flex flex-col gap-space-md">
+<div class="flex items-center justify-between border-b border-outline-variant pb-space-sm">
+<h3 class="font-headline-md font-semibold text-on-surface">AI Congestion Insight</h3>
+<span class="material-symbols-outlined text-secondary text-[20px]">smart_toy</span>
+</div>
+<!-- Alert Card -->
+<div class="bg-surface-container-high p-space-md rounded-xl border border-amber-500/30 flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-amber-400 uppercase font-semibold">Main Entrance Alert</span>
+<span class="font-label-sm text-on-surface-variant">Zone ID: MP-01</span>
+</div>
+<div class="grid grid-cols-2 gap-space-sm text-body-sm">
+<div>
+<span class="text-on-surface-variant block">Current Occupancy</span>
+<span class="font-headline-md font-bold text-on-surface">78%</span>
+</div>
+<div>
+<span class="text-on-surface-variant block">Predicted (30m)</span>
+<span class="font-headline-md font-bold text-amber-400">91%</span>
+</div>
+</div>
+<div class="mt-1">
+<span class="text-label-sm text-on-surface-variant uppercase">Predicted Status</span>
+<p class="text-body-sm text-amber-400 font-semibold">High congestion expected shortly</p>
+</div>
+</div>
+<!-- AI Explanation Quote -->
+<div class="bg-surface-container-low p-space-md rounded-xl border border-outline-variant italic text-body-sm text-on-surface-variant">
+              "Visitor arrival rate is increasing faster than departure rate near Gate A. The entrance may approach its operational capacity by 18:15."
+            </div>
+<!-- Action Button -->
+<button class="w-full py-2.5 px-space-md rounded-xl bg-primary-container text-on-primary-container font-semibold hover:bg-primary transition-all shadow-md flex items-center justify-center gap-space-sm">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+              Deploy Preventative Gate B Diversion
+            </button>
+</div>
+<!-- Model Parameters & Sensor Feed Status -->
+<div class="bg-surface-container p-space-lg rounded-xl border border-outline-variant flex flex-col gap-space-md">
+<div class="flex items-center justify-between border-b border-outline-variant pb-space-sm">
+<h3 class="font-headline-md font-semibold text-on-surface">Model Parameters</h3>
+<span class="material-symbols-outlined text-outline text-[20px]">settings_suggest</span>
+</div>
+<div class="flex flex-col gap-space-md">
+<!-- Parameter 1 -->
+<div class="flex items-center justify-between p-space-sm bg-surface-container-low rounded-lg border border-outline-variant">
+<div>
+<p class="font-body-sm font-medium text-on-surface">Edge TPU Cluster Sync</p>
+<p class="font-label-sm text-secondary">Live telemetry stream active</p>
+</div>
+<span class="font-headline-sm font-semibold text-secondary">12ms latency</span>
+</div>
+<!-- Parameter 2 -->
+<div class="flex items-center justify-between p-space-sm bg-surface-container-low rounded-lg border border-outline-variant">
+<div>
+<p class="font-body-sm font-medium text-on-surface">Weather Weight</p>
+<p class="font-label-sm text-on-surface-variant">-4°C Clear Conditions</p>
+</div>
+<span class="font-headline-sm font-semibold text-error">-8% linger time</span>
+</div>
+<!-- Parameter 3 -->
+<div class="flex items-center justify-between p-space-sm bg-surface-container-low rounded-lg border border-outline-variant">
+<div>
+<p class="font-body-sm font-medium text-on-surface">Lighting Ceremony Impact</p>
+<p class="font-label-sm text-on-surface-variant">Scheduled at 18:00 EST</p>
+</div>
+<span class="font-headline-sm font-semibold text-tertiary">+35% surge factor</span>
+</div>
+</div>
+<div class="pt-2 border-t border-outline-variant flex items-center justify-between text-label-sm text-on-surface-variant">
+<span>Neural Net Version: v4.8.2-prod</span>
+<span class="text-secondary cursor-pointer hover:underline">Recalibrate Model</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

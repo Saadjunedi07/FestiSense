@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FestiSense Visitor App - Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+              "on-surface": "#dce2f8",
+              "on-primary-fixed-variant": "#003ea8",
+              "on-primary": "#002a78",
+              "on-surface-variant": "#c3c6d7",
+              "surface-container-highest": "#2e3545",
+              "primary-container": "#2563eb",
+              "secondary-fixed-dim": "#4cd7f6",
+              "on-tertiary": "#00354a",
+              "surface-tint": "#b4c5ff",
+              "background": "#0c1322",
+              "on-secondary-fixed-variant": "#004e5c",
+              "outline": "#8d90a0",
+              "inverse-primary": "#0053db",
+              "inverse-surface": "#dce2f8",
+              "on-background": "#dce2f8",
+              "tertiary": "#7bd0ff",
+              "surface-dim": "#0c1322",
+              "surface-container-lowest": "#070e1d",
+              "error": "#ffb4ab",
+              "surface-bright": "#32394a",
+              "tertiary-container": "#00759f",
+              "surface-container-low": "#151b2b",
+              "on-error": "#690005",
+              "tertiary-fixed": "#c4e7ff",
+              "secondary-container": "#03b5d3",
+              "surface-container": "#191f2f",
+              "on-tertiary-fixed-variant": "#004c69",
+              "on-error-container": "#ffdad6",
+              "outline-variant": "#434655",
+              "on-primary-container": "#eeefff",
+              "primary-fixed": "#dbe1ff",
+              "on-tertiary-fixed": "#001e2c",
+              "secondary-fixed": "#acedff",
+              "tertiary-fixed-dim": "#7bd0ff",
+              "error-container": "#93000a",
+              "on-primary-fixed": "#00174b",
+              "surface-variant": "#2e3545",
+              "secondary": "#4cd7f6",
+              "primary": "#b4c5ff",
+              "surface-container-high": "#232a3a",
+              "on-secondary-fixed": "#001f26",
+              "on-secondary-container": "#00424e",
+              "on-secondary": "#003640",
+              "on-tertiary-container": "#e1f2ff",
+              "surface": "#0c1322",
+              "inverse-on-surface": "#293041",
+              "primary-fixed-dim": "#b4c5ff"
+            },
+            "borderRadius": {
+              "DEFAULT": "0.125rem",
+              "lg": "0.25rem",
+              "xl": "0.5rem",
+              "full": "0.75rem"
+            },
+            "spacing": {
+              "margin": "2rem",
+              "space-lg": "1.5rem",
+              "space-md": "1rem",
+              "space-xl": "2.5rem",
+              "space-sm": "0.5rem",
+              "space-xs": "0.25rem",
+              "gutter": "1.5rem"
+            },
+            "fontFamily": {
+              "body-lg": ["Inter"],
+              "label-sm": ["Inter"],
+              "headline-sm": ["Inter"],
+              "display-xl": ["Inter"],
+              "headline-md": ["Inter"],
+              "body-md": ["Inter"],
+              "label-md": ["Inter"],
+              "body-sm": ["Inter"],
+              "display-lg": ["Inter"],
+              "headline-lg": ["Inter"]
+            },
+            "fontSize": {
+              "body-lg": ["15px", { "lineHeight": "24px", "fontWeight": "400" }],
+              "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+              "headline-sm": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+              "display-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+              "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "500" }],
+              "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+              "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+              "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+              "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+              "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "600" }]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen pb-24 selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 bg-surface dark:bg-surface text-primary dark:text-primary shadow-sm">
+<div class="flex justify-between items-center w-full px-4 h-16">
+<button aria-label="Menu" class="p-2 rounded-xl hover:bg-surface-variant transition-colors duration-200">
+<span class="material-symbols-outlined text-on-surface">menu</span>
+</button>
+<div class="text-headline-md font-headline-md font-extrabold text-on-surface dark:text-on-surface tracking-tight">FestiSense</div>
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1 bg-surface-container px-2.5 py-1 rounded-full text-xs font-label-md text-secondary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">accessible</span>
+<span>Accessible</span>
+</span>
+<button aria-label="Accessibility settings" class="p-2 rounded-xl hover:bg-surface-variant transition-colors duration-200">
+<span class="material-symbols-outlined text-on-surface">accessibility</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="max-w-7xl mx-auto px-4 md:px-8 py-6 space-y-6">
+<!-- Festival Welcome Banner -->
+<section class="relative overflow-hidden rounded-xl bg-surface-container border border-outline-variant/30 p-6 md:p-8">
+<div class="absolute inset-0 z-0 opacity-20 bg-cover bg-center" data-alt="A cinematic wide-angle shot of a grand winter wonderland festival at twilight, featuring glowing festive lights, majestic ice sculptures, snow-covered pine trees, and a vibrant holiday atmosphere rendered in a sleek dark SaaS visual style with cyan and electric blue accents." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD0bYTeCzicfJNvuQbBFI2O5tRd4q-8bmP8ak76m3Zq5oAOky-75d_ref3GVF5xruBzulCvOYEPDFwh2DKK1oMf3M8PlHR_T8PgHlJ2waiMmdQxb6BaVffhw-JnX3d7pce88keVskmf1sREvFdpupKkBEkoVxTWe45fHDYjSKCJbf9G7XSLUnUQvo4sV71V-TOetHyMCQxNEQFqqr6XR3aLOn-cylrcMyz1Us1iR8w')"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-surface-container via-surface-container/90 to-transparent z-10"></div>
+<div class="relative z-20 max-w-2xl space-y-3">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-container/20 border border-primary/30 text-primary text-label-md font-label-md">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">ac_unit</span>
+<span>Live Event Active</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">Winter Wonderland 2025</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Welcome! Explore live crowd densities, discover popular attractions, and navigate accessible paths seamlessly.</p>
+</div>
+</section>
+<!-- Live Crowd Status Badge & Quick Metrics -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="bg-surface-container rounded-xl p-5 border border-outline-variant/30 flex items-center justify-between shadow-sm">
+<div class="space-y-1">
+<span class="text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Live Crowd Status</span>
+<div class="flex items-center gap-2">
+<span class="inline-block w-3 h-3 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-headline-md text-headline-md text-on-surface font-bold">Optimal (72%)</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Smooth flow across all zones</p>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-high text-secondary">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">groups</span>
+</div>
+</div>
+<div class="bg-surface-container rounded-xl p-5 border border-outline-variant/30 flex items-center justify-between shadow-sm">
+<div class="space-y-1">
+<span class="text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Active Visitors</span>
+<div class="font-headline-md text-headline-md text-on-surface font-bold">14,250</div>
+<p class="text-body-sm text-secondary">+12% from last hour</p>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-high text-primary">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">trending_up</span>
+</div>
+</div>
+<div class="bg-surface-container rounded-xl p-5 border border-outline-variant/30 flex items-center justify-between shadow-sm">
+<div class="space-y-1">
+<span class="text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Wait Time Avg</span>
+<div class="font-headline-md text-headline-md text-on-surface font-bold">14 Mins</div>
+<p class="text-body-sm text-tertiary">Shorter at North Pole</p>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-high text-tertiary">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">schedule</span>
+</div>
+</div>
+</section>
+<!-- Quick Route Planning Action Buttons -->
+<section class="space-y-3">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Quick Route Planning</h2>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+<button class="flex flex-col items-center justify-center p-4 rounded-xl bg-surface-container hover:bg-surface-container-high border border-outline-variant/30 transition-all duration-200 group">
+<div class="p-3 rounded-xl bg-primary-container/20 text-primary group-hover:scale-110 transition-transform mb-2">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">accessible</span>
+</div>
+<span class="text-body-md font-body-md font-medium text-on-surface text-center">Accessible Path</span>
+</button>
+<button class="flex flex-col items-center justify-center p-4 rounded-xl bg-surface-container hover:bg-surface-container-high border border-outline-variant/30 transition-all duration-200 group">
+<div class="p-3 rounded-xl bg-secondary-container/20 text-secondary group-hover:scale-110 transition-transform mb-2">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<span class="text-body-md font-body-md font-medium text-on-surface text-center">Fastest Route</span>
+</button>
+<button class="flex flex-col items-center justify-center p-4 rounded-xl bg-surface-container hover:bg-surface-container-high border border-outline-variant/30 transition-all duration-200 group">
+<div class="p-3 rounded-xl bg-tertiary-container/20 text-tertiary group-hover:scale-110 transition-transform mb-2">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="text-body-md font-body-md font-medium text-on-surface text-center">Top Attractions</span>
+</button>
+<button class="flex flex-col items-center justify-center p-4 rounded-xl bg-surface-container hover:bg-surface-container-high border border-outline-variant/30 transition-all duration-200 group">
+<div class="p-3 rounded-xl bg-surface-container-highest text-on-surface group-hover:scale-110 transition-transform mb-2">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">emergency</span>
+</div>
+<span class="text-body-md font-body-md font-medium text-on-surface text-center">Emergency Exits</span>
+</button>
+</div>
+</section>
+<!-- Popular Attractions Cards -->
+<section class="space-y-4">
+<div class="flex justify-between items-center">
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-semibold tracking-tight">Popular Attractions</h2>
+<a class="text-secondary text-body-md font-medium hover:underline flex items-center gap-1" href="#">
+<span>View All</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Card 1 -->
+<div class="bg-surface-container rounded-xl overflow-hidden border border-outline-variant/30 flex flex-col group shadow-sm hover:border-secondary/50 transition-colors">
+<div class="h-48 w-full bg-cover bg-center relative" data-alt="A pristine outdoor ice skating rink glowing under dramatic cool blue evening lights, surrounded by festive holiday decorations and cheerful visitors gliding across the ice in a modern winter festival setting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBIa3ms4LP36O_1VEhjpcfQtZM62P5e1SHRtYzHh4cCaKn_nuJzuew8QX_jZzQ7xsYHeDzthfRILrH5PmgGlxZDih7vExv5waXPN5fkNcwDdVhlqfOmCjrt8W42My3fiJjz1eTYYOQ6o5kjPqCCnWbycF6NGnz7bbm73LaUZ7oQAfCbe3xjL4yXfemxaKBHZ17fxZOa5yHgepkyOzP4h0PtmyKP8CWTCMtGPXSWn4o')">
+<div class="absolute top-3 right-3 bg-surface-dim/80 backdrop-blur-md px-2.5 py-1 rounded-full text-xs font-label-md text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span>15 min wait</span>
+</div>
+</div>
+<div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+<div class="space-y-1">
+<div class="flex justify-between items-start">
+<h3 class="font-headline-md text-headline-md text-on-surface font-semibold">Ice Rink</h3>
+<span class="px-2 py-0.5 rounded text-xs font-label-sm bg-secondary-container/20 text-secondary">Low Wait</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Glide across the grand open-air winter ice rink with ambient festive soundtracks.</p>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/20">
+<span class="text-xs text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span>
+                  Zone A - Central Plaza
+                </span>
+<button class="px-3 py-1.5 bg-primary-container text-on-primary-container rounded-lg text-xs font-label-md hover:bg-primary transition-colors">Navigate</button>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container rounded-xl overflow-hidden border border-outline-variant/30 flex flex-col group shadow-sm hover:border-secondary/50 transition-colors">
+<div class="h-48 w-full bg-cover bg-center relative" data-alt="A magical festive Santa grotto decorated with glowing fairy lights, frosted wooden architecture, and welcoming winter holiday displays in a sophisticated dark blue night setting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDWGNZ0QPRfcTTh3OcrPl035sczHhRccsMRW8PoKmDAPdzxod859uS5Re_5UcqOKYZzkaYfEJIPZqNoBxgh_EKMZ-SEnsO9YajAU_rNTDxkobmEZKemESeWK21Jlo8O4h3IlaoSzHPcDMOE83aA0GA-OwKTDwQGCiU9ntdFNgNn6rnpd3rEiJOx42YreNWyxjXuJuYaDTAW19LbWRA5a0iY-nlZGs1bm2nlv5p5a_k')">
+<div class="absolute top-3 right-3 bg-surface-dim/80 backdrop-blur-md px-2.5 py-1 rounded-full text-xs font-label-md text-tertiary flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span>25 min wait</span>
+</div>
+</div>
+<div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+<div class="space-y-1">
+<div class="flex justify-between items-start">
+<h3 class="font-headline-md text-headline-md text-on-surface font-semibold">North Pole Grotto</h3>
+<span class="px-2 py-0.5 rounded text-xs font-label-sm bg-tertiary-container/20 text-tertiary">Moderate</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">An immersive holiday experience featuring magical lights and festive family photo spots.</p>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/20">
+<span class="text-xs text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span>
+                  Zone B - Pine Woods
+                </span>
+<button class="px-3 py-1.5 bg-primary-container text-on-primary-container rounded-lg text-xs font-label-md hover:bg-primary transition-colors">Navigate</button>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container rounded-xl overflow-hidden border border-outline-variant/30 flex flex-col group shadow-sm hover:border-secondary/50 transition-colors">
+<div class="h-48 w-full bg-cover bg-center relative" data-alt="A bustling gourmet food court area with charming wooden alpine chalets serving artisan winter treats, illuminated by warm string lights against a deep navy evening sky." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAX4ewcTPdFX-MsCSDxjI3BEGQgSSt4UiIyo1-roG5VX3LO79VVtWm9PRj_Khm-6IYaP3JMpb43JPbwQ0T54IBh1iu4cd_OjdKsvJXJXkgWZulc9IC6ZQbvwZVpGvGFPt7p6ddBuDlJI8NXRAWHVvhXEA1-K2xcVqCOQ9Y5FPDwyXG_LAd_Fsx2UhW2NUMHW5c2zoQEb2b7OAIvt5IVzSeANPza4to3WqV7TaXckCU')">
+<div class="absolute top-3 right-3 bg-surface-dim/80 backdrop-blur-md px-2.5 py-1 rounded-full text-xs font-label-md text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span>5 min wait</span>
+</div>
+</div>
+<div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+<div class="space-y-1">
+<div class="flex justify-between items-start">
+<h3 class="font-headline-md text-headline-md text-on-surface font-semibold">Gingerbread Food Court</h3>
+<span class="px-2 py-0.5 rounded text-xs font-label-sm bg-secondary-container/20 text-secondary">Fast Moving</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Savor gourmet hot chocolates, artisan pastries, and seasonal festive street foods.</p>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/20">
+<span class="text-xs text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span>
+                  Zone C - Culinary Lane
+                </span>
+<button class="px-3 py-1.5 bg-primary-container text-on-primary-container rounded-lg text-xs font-label-md hover:bg-primary transition-colors">Navigate</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Nearby Facilities List -->
+<section class="space-y-4">
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-semibold tracking-tight">Nearby Facilities</h2>
+<div class="bg-surface-container rounded-xl border border-outline-variant/30 divide-y divide-outline-variant/20 overflow-hidden shadow-sm">
+<div class="p-4 flex items-center justify-between hover:bg-surface-container-high transition-colors">
+<div class="flex items-center space-x-4">
+<div class="p-3 rounded-xl bg-surface-container-highest text-secondary">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">accessible</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-medium">Accessible Restrooms</h4>
+<p class="text-body-sm text-on-surface-variant">Central Plaza • Step-free access • 80m away</p>
+</div>
+</div>
+<button class="p-2 rounded-lg bg-surface-container-highest text-primary hover:bg-primary-container hover:text-on-primary-container transition-colors">
+<span class="material-symbols-outlined">directions</span>
+</button>
+</div>
+<div class="p-4 flex items-center justify-between hover:bg-surface-container-high transition-colors">
+<div class="flex items-center space-x-4">
+<div class="p-3 rounded-xl bg-surface-container-highest text-tertiary">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-medium">First Aid Station</h4>
+<p class="text-body-sm text-on-surface-variant">North Wing • Staffed 24/7 • 150m away</p>
+</div>
+</div>
+<button class="p-2 rounded-lg bg-surface-container-highest text-primary hover:bg-primary-container hover:text-on-primary-container transition-colors">
+<span class="material-symbols-outlined">directions</span>
+</button>
+</div>
+<div class="p-4 flex items-center justify-between hover:bg-surface-container-high transition-colors">
+<div class="flex items-center space-x-4">
+<div class="p-3 rounded-xl bg-surface-container-highest text-secondary">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">local_cafe</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-medium">Warm-Up Lounge &amp; Café</h4>
+<p class="text-body-sm text-on-surface-variant">East Pavilion • Heated seating • 200m away</p>
+</div>
+</div>
+<button class="p-2 rounded-lg bg-surface-container-highest text-primary hover:bg-primary-container hover:text-on-primary-container transition-colors">
+<span class="material-symbols-outlined">directions</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface-container dark:bg-surface-container shadow-md">
+<!-- Active Item: Home -->
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary-container text-on-secondary-container dark:text-on-secondary-container rounded-xl p-2 hover:text-secondary dark:hover:text-secondary transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="text-label-sm font-label-sm mt-1">Home</span>
+</a>
+<!-- Inactive Item: Navigate -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-secondary dark:hover:text-secondary transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-xl">map</span>
+<span class="text-label-sm font-label-sm mt-1">Navigate</span>
+</a>
+<!-- Inactive Item: Access -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-secondary dark:hover:text-secondary transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-xl">accessible</span>
+<span class="text-label-sm font-label-sm mt-1">Access</span>
+</a>
+<!-- Inactive Item: AI Guide -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-secondary dark:hover:text-secondary transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined text-xl">smart_toy</span>
+<span class="text-label-sm font-label-sm mt-1">AI Guide</span>
+</a>
+</nav>
+</body></html>

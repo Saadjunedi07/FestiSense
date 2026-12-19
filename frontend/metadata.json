@@ -1,0 +1,6 @@
+{
+  "name": "FestiSense Command Center",
+  "description": "Real-time festival crowd intelligence, predictive telemetry, smart pedestrian routing, incident dispatch, and AI operations agent.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

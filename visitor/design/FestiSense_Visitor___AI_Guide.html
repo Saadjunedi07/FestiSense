@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FestiSense - AI Guide</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-surface": "#dce2f8",
+            "on-primary-fixed-variant": "#003ea8",
+            "on-primary": "#002a78",
+            "on-surface-variant": "#c3c6d7",
+            "surface-container-highest": "#2e3545",
+            "primary-container": "#2563eb",
+            "secondary-fixed-dim": "#4cd7f6",
+            "on-tertiary": "#00354a",
+            "surface-tint": "#b4c5ff",
+            "background": "#0c1322",
+            "on-secondary-fixed-variant": "#004e5c",
+            "outline": "#8d90a0",
+            "inverse-primary": "#0053db",
+            "inverse-surface": "#dce2f8",
+            "on-background": "#dce2f8",
+            "tertiary": "#7bd0ff",
+            "surface-dim": "#0c1322",
+            "surface-container-lowest": "#070e1d",
+            "error": "#ffb4ab",
+            "surface-bright": "#32394a",
+            "tertiary-container": "#00759f",
+            "surface-container-low": "#151b2b",
+            "on-error": "#690005",
+            "tertiary-fixed": "#c4e7ff",
+            "secondary-container": "#03b5d3",
+            "surface-container": "#191f2f",
+            "on-tertiary-fixed-variant": "#004c69",
+            "on-error-container": "#ffdad6",
+            "outline-variant": "#434655",
+            "on-primary-container": "#eeefff",
+            "primary-fixed": "#dbe1ff",
+            "on-tertiary-fixed": "#001e2c",
+            "secondary-fixed": "#acedff",
+            "tertiary-fixed-dim": "#7bd0ff",
+            "error-container": "#93000a",
+            "on-primary-fixed": "#00174b",
+            "surface-variant": "#2e3545",
+            "secondary": "#4cd7f6",
+            "primary": "#b4c5ff",
+            "surface-container-high": "#232a3a",
+            "on-secondary-fixed": "#001f26",
+            "on-secondary-container": "#00424e",
+            "on-secondary": "#003640",
+            "on-tertiary-container": "#e1f2ff",
+            "surface": "#0c1322",
+            "inverse-on-surface": "#293041",
+            "primary-fixed-dim": "#b4c5ff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "margin": "2rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "space-xl": "2.5rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1.5rem"
+          },
+          "fontFamily": {
+            "body-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-sm": ["Inter"],
+            "display-xl": ["Inter"],
+            "headline-md": ["Inter"],
+            "body-md": ["Inter"],
+            "label-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "display-lg": ["Inter"],
+            "headline-lg": ["Inter"]
+          },
+          "fontSize": {
+            "body-lg": ["15px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+            "headline-sm": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+            "display-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "600" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen flex flex-col selection:bg-primary-container selection:text-on-primary-container pb-24 md:pb-0">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface text-primary dark:text-primary text-headline-md font-headline-md sticky top-0 z-40">
+<div class="flex justify-between items-center w-full px-4 h-16">
+<div class="flex items-center gap-3">
+<button class="text-on-surface hover:bg-surface-variant dark:hover:bg-surface-variant p-2 rounded-xl transition-all duration-200 active:scale-98">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="text-headline-md font-headline-md font-extrabold text-on-surface dark:text-on-surface tracking-tight">FestiSense</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="hidden md:inline-flex items-center px-3 py-1 rounded-full bg-surface-container-high text-secondary text-label-md">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse mr-2"></span> AI Core Online
+        </span>
+<button class="text-on-surface hover:bg-surface-variant dark:hover:bg-surface-variant p-2 rounded-xl transition-all duration-200 active:scale-98">
+<span class="material-symbols-outlined">accessibility</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 flex flex-col gap-6">
+<!-- Hero / Intro Banner -->
+<section class="bg-surface-container p-6 rounded-xl border border-outline-variant/30 relative overflow-hidden flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+<div class="absolute -right-10 -bottom-10 w-64 h-64 bg-primary-container/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="space-y-2 z-10 max-w-2xl">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-high text-tertiary text-label-md">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+<span>Visitor AI Assistant</span>
+</div>
+<h1 class="text-headline-lg font-headline-lg text-on-surface">Your Real-Time Festival Companion</h1>
+<p class="text-body-lg text-on-surface-variant">Ask me anything about crowd conditions, optimized routes, restroom queues, or personalized stage lineups based on current foot traffic.</p>
+</div>
+<div class="flex flex-wrap gap-3 z-10">
+<button class="px-4 py-2 bg-primary-container text-on-primary-container rounded-xl text-label-md font-label-md flex items-center gap-2 hover:opacity-90 transition-all active:scale-98">
+<span class="material-symbols-outlined text-sm">bolt</span> Quick Status
+        </button>
+<button class="px-4 py-2 bg-surface-container-high text-on-surface rounded-xl text-label-md font-label-md flex items-center gap-2 hover:bg-surface-bright transition-all active:scale-98">
+<span class="material-symbols-outlined text-sm">history</span> Session Logs
+        </button>
+</div>
+</section>
+<!-- Bento Grid Layout for Assistant & Recommendations -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Chat Interface Column (Span 7) -->
+<section class="lg:col-span-7 bg-surface-container rounded-xl border border-outline-variant/30 flex flex-col h-[600px] overflow-hidden">
+<!-- Chat Header -->
+<div class="p-4 bg-surface-container-low border-b border-outline-variant/20 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<div>
+<h2 class="text-headline-sm font-headline-sm text-on-surface">FestiSense Neural Agent</h2>
+<p class="text-label-sm text-secondary">Active • Processing live telemetry</p>
+</div>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface p-2 rounded-lg hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined">refresh</span>
+</button>
+</div>
+<!-- Messages Area -->
+<div class="flex-1 p-4 overflow-y-auto space-y-4 flex flex-col">
+<!-- AI Message -->
+<div class="flex items-start gap-3 max-w-[85%]">
+<div class="w-8 h-8 rounded-lg bg-secondary-container text-on-secondary-container flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">smart_toy</span>
+</div>
+<div class="bg-surface-container-high p-4 rounded-xl rounded-tl-none space-y-2 text-on-surface">
+<p class="text-body-md">Hello! I'm monitoring live telemetry across all 4 stages and facility nodes. Main Stage crowd density is currently at <span class="text-secondary font-bold">78% capacity</span>. How can I assist your festival experience right now?</p>
+<div class="flex flex-wrap gap-2 pt-2">
+<button class="text-label-sm bg-surface-container px-3 py-1.5 rounded-lg text-primary hover:bg-primary-container hover:text-on-primary-container transition-all">Find low-queue restrooms</button>
+<button class="text-label-sm bg-surface-container px-3 py-1.5 rounded-lg text-primary hover:bg-primary-container hover:text-on-primary-container transition-all">Fastest route to North Stage</button>
+</div>
+</div>
+</div>
+<!-- User Message -->
+<div class="flex items-start gap-3 max-w-[85%] ml-auto flex-row-reverse">
+<div class="w-8 h-8 rounded-lg bg-primary-container text-on-primary-container flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">person</span>
+</div>
+<div class="bg-primary-container text-on-primary-container p-4 rounded-xl rounded-tr-none space-y-1">
+<p class="text-body-md">Show me alternative routes to the Sunset Stage that avoid the heavy bottleneck near the food trucks.</p>
+</div>
+</div>
+<!-- AI Message with Route Card -->
+<div class="flex items-start gap-3 max-w-[85%]">
+<div class="w-8 h-8 rounded-lg bg-secondary-container text-on-secondary-container flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">smart_toy</span>
+</div>
+<div class="bg-surface-container-high p-4 rounded-xl rounded-tl-none space-y-3 text-on-surface w-full">
+<p class="text-body-md">I've calculated an optimal detour via Pathway C. This bypasses the food court congestion and saves approximately <span class="text-secondary font-bold">4.5 minutes</span> of transit time.</p>
+<!-- Mini Route Preview Card -->
+<div class="bg-surface-container p-3 rounded-lg border border-outline-variant/40 flex items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-tertiary-container text-on-tertiary-container flex items-center justify-center">
+<span class="material-symbols-outlined">route</span>
+</div>
+<div>
+<h4 class="text-headline-sm font-headline-sm text-on-surface">Pathway C Bypass</h4>
+<p class="text-label-sm text-on-surface-variant">Low density • 320m • 4 mins</p>
+</div>
+</div>
+<button class="px-3 py-1.5 bg-secondary text-on-secondary rounded-lg text-label-md font-label-md hover:opacity-90 transition-all">Start Nav</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Chat Input Bar -->
+<div class="p-4 bg-surface-container-low border-t border-outline-variant/20">
+<div class="flex items-center gap-2 bg-surface-container-high px-4 py-2 rounded-xl border border-outline-variant/30 focus-within:border-secondary transition-all">
+<button class="text-on-surface-variant hover:text-on-surface transition-all">
+<span class="material-symbols-outlined">add_circle</span>
+</button>
+<input class="bg-transparent border-none focus:outline-none w-full text-on-surface placeholder:text-on-surface-variant text-body-md" placeholder="Ask AI Guide about crowds, schedules, or routes..." type="text"/>
+<button class="text-on-surface-variant hover:text-on-surface transition-all">
+<span class="material-symbols-outlined">mic</span>
+</button>
+<button class="w-10 h-10 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center hover:opacity-90 transition-all active:scale-98">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Right Column: Recommendations & Facility Discovery (Span 5) -->
+<div class="lg:col-span-5 flex flex-col gap-6">
+<!-- Personalized Recommendations Module -->
+<div class="bg-surface-container p-5 rounded-xl border border-outline-variant/30 space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="text-headline-sm font-headline-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">recommend</span> AI Recommendations
+            </h3>
+<span class="text-label-sm px-2.5 py-1 rounded-full bg-secondary-container/20 text-secondary">Live Sync</span>
+</div>
+<div class="space-y-3">
+<!-- Recommendation Card 1 -->
+<div class="p-3.5 bg-surface-container-high rounded-lg border border-outline-variant/20 hover:border-secondary/50 transition-all cursor-pointer group">
+<div class="flex items-start justify-between gap-3">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="text-label-sm font-label-sm px-2 py-0.5 rounded bg-primary-container/30 text-primary">Stage Set</span>
+<span class="text-label-sm text-on-surface-variant">Starts in 15 mins</span>
+</div>
+<h4 class="text-headline-sm font-headline-sm text-on-surface group-hover:text-secondary transition-colors">Neon Horizon Live Set</h4>
+<p class="text-body-sm text-on-surface-variant">North Arena • Low crowd density right now (42% capacity)</p>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface flex items-center justify-center text-secondary flex-shrink-0">
+<span class="material-symbols-outlined">music_note</span>
+</div>
+</div>
+</div>
+<!-- Recommendation Card 2 -->
+<div class="p-3.5 bg-surface-container-high rounded-lg border border-outline-variant/20 hover:border-secondary/50 transition-all cursor-pointer group">
+<div class="flex items-start justify-between gap-3">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="text-label-sm font-label-sm px-2 py-0.5 rounded bg-tertiary-container/30 text-tertiary">Hydration Alert</span>
+<span class="text-label-sm text-on-surface-variant">30m away</span>
+</div>
+<h4 class="text-headline-sm font-headline-sm text-on-surface group-hover:text-secondary transition-colors">East Plaza Water Station</h4>
+<p class="text-body-sm text-on-surface-variant">Current queue wait time: &lt; 2 minutes</p>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface flex items-center justify-center text-tertiary flex-shrink-0">
+<span class="material-symbols-outlined">water_drop</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Facility Discovery Cards Module -->
+<div class="bg-surface-container p-5 rounded-xl border border-outline-variant/30 space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="text-headline-sm font-headline-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">explore</span> Facility Discovery
+            </h3>
+<span class="text-label-sm text-primary cursor-pointer hover:underline">View Map</span>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<!-- Facility Card 1 -->
+<div class="p-3 bg-surface-container-high rounded-lg border border-outline-variant/20 flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<div class="w-8 h-8 rounded bg-secondary-container/20 text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">wc</span>
+</div>
+<span class="text-label-sm px-1.5 py-0.5 rounded bg-secondary/20 text-secondary">Optimal</span>
+</div>
+<div>
+<h5 class="text-headline-sm font-headline-sm text-on-surface text-sm">Restrooms B</h5>
+<p class="text-label-sm text-on-surface-variant">120m • 1 min wait</p>
+</div>
+</div>
+<!-- Facility Card 2 -->
+<div class="p-3 bg-surface-container-high rounded-lg border border-outline-variant/20 flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<div class="w-8 h-8 rounded bg-tertiary-container/20 text-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">medical_services</span>
+</div>
+<span class="text-label-sm px-1.5 py-0.5 rounded bg-tertiary/20 text-tertiary">Clear</span>
+</div>
+<div>
+<h5 class="text-headline-sm font-headline-sm text-on-surface text-sm">Medical Tent 1</h5>
+<p class="text-label-sm text-on-surface-variant">250m • Staff ready</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Fixed Shell) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface-container dark:bg-surface-container shadow-md md:hidden">
+<!-- Home Tab -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-secondary dark:hover:text-secondary transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-label-sm font-label-sm mt-1">Home</span>
+</a>
+<!-- Navigate Tab -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-secondary dark:hover:text-secondary transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined">map</span>
+<span class="text-label-sm font-label-sm mt-1">Navigate</span>
+</a>
+<!-- Access Tab -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-secondary dark:hover:text-secondary transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined">accessible</span>
+<span class="text-label-sm font-label-sm mt-1">Access</span>
+</a>
+<!-- AI Guide Tab (Active) -->
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary-container text-on-secondary-container dark:text-on-secondary-container rounded-xl p-2 transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+<span class="text-label-sm font-label-sm mt-1 font-bold">AI Guide</span>
+</a>
+</nav>
+</body></html>

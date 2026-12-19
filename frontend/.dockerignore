@@ -1,0 +1,13 @@
+node_modules/
+dist/
+build/
+design/
+.aistudio/
+.env
+.env.*
+!.env.example
+*.log
+*.test.ts
+.git/
+README.md
+metadata.json

@@ -1,0 +1,6 @@
+{
+  "name": "FestiSense Visitor",
+  "description": "Real-time festival crowd navigation, accessibility command center, and AI visitor guide for Winter Wonderland 2025.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

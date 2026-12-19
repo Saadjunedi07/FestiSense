@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FestiSense - AI Festival Agent</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-tint": "#b4c5ff",
+            "tertiary-fixed-dim": "#7bd0ff",
+            "secondary-fixed-dim": "#4cd7f6",
+            "surface-container-low": "#151b2b",
+            "primary-fixed": "#dbe1ff",
+            "on-secondary-fixed-variant": "#004e5c",
+            "on-surface-variant": "#c3c6d7",
+            "on-surface": "#dce2f8",
+            "inverse-surface": "#dce2f8",
+            "tertiary-fixed": "#c4e7ff",
+            "background": "#0c1322",
+            "tertiary-container": "#00759f",
+            "surface": "#0c1322",
+            "primary-fixed-dim": "#b4c5ff",
+            "on-secondary-fixed": "#001f26",
+            "outline-variant": "#434655",
+            "secondary-container": "#03b5d3",
+            "on-tertiary-fixed": "#001e2c",
+            "tertiary": "#7bd0ff",
+            "secondary-fixed": "#acedff",
+            "inverse-primary": "#0053db",
+            "surface-container": "#191f2f",
+            "on-primary-container": "#eeefff",
+            "on-tertiary-container": "#e1f2ff",
+            "on-secondary-container": "#00424e",
+            "surface-dim": "#0c1322",
+            "on-primary-fixed": "#00174b",
+            "error-container": "#93000a",
+            "inverse-on-surface": "#293041",
+            "surface-variant": "#2e3545",
+            "on-error-container": "#ffdad6",
+            "primary-container": "#2563eb",
+            "on-background": "#dce2f8",
+            "surface-container-highest": "#2e3545",
+            "on-secondary": "#003640",
+            "surface-bright": "#32394a",
+            "surface-container-lowest": "#070e1d",
+            "on-error": "#690005",
+            "on-tertiary": "#00354a",
+            "on-tertiary-fixed-variant": "#004c69",
+            "outline": "#8d90a0",
+            "primary": "#b4c5ff",
+            "on-primary-fixed-variant": "#003ea8",
+            "error": "#ffb4ab",
+            "secondary": "#4cd7f6",
+            "surface-container-high": "#232a3a",
+            "on-primary": "#002a78"
+          },
+          borderRadius: {
+            DEFAULT: "0.125rem",
+            lg: "0.25rem",
+            xl: "0.5rem",
+            full: "0.75rem"
+          },
+          spacing: {
+            gutter: "1.5rem",
+            "space-xl": "2.5rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            margin: "2rem",
+            "space-sm": "0.5rem"
+          },
+          fontFamily: {
+            "display-lg": ["Inter"],
+            "headline-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "display-xl": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-md": ["Inter"],
+            "body-md": ["Inter"]
+          },
+          fontSize: {
+            "display-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.01em", fontWeight: "600" }],
+            "headline-lg": ["24px", { lineHeight: "32px", fontWeight: "600" }],
+            "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "500" }],
+            "headline-sm": ["16px", { lineHeight: "24px", fontWeight: "500" }],
+            "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.05em", fontWeight: "500" }],
+            "body-lg": ["15px", { lineHeight: "24px", fontWeight: "400" }],
+            "display-xl": ["40px", { lineHeight: "48px", letterSpacing: "-0.02em", fontWeight: "600" }],
+            "body-sm": ["13px", { lineHeight: "18px", fontWeight: "400" }],
+            "headline-md": ["20px", { lineHeight: "28px", fontWeight: "500" }],
+            "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen flex flex-col overflow-hidden">
+<!-- TopAppBar -->
+<header class="bg-surface border-b border-outline-variant flex justify-between items-center w-full px-space-lg py-space-md z-30 shrink-0">
+<div class="flex items-center space-x-space-md">
+<button class="text-on-surface-variant hover:text-on-surface p-space-xs rounded-lg hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="flex items-center space-x-space-sm">
+<span class="text-headline-md font-headline-md font-bold text-on-surface">Winter Wonderland Festival - North Pole Zone</span>
+<span class="flex items-center px-space-xs py-0.5 rounded-full text-xs bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse mr-1"></span>
+          CONNECTED
+        </span>
+</div>
+</div>
+<div class="flex items-center space-x-space-md">
+<div class="relative hidden md:block">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">search</span>
+</span>
+<input class="bg-surface-container border border-outline-variant rounded-lg pl-9 pr-4 py-1.5 text-sm text-on-surface placeholder-on-surface-variant focus:outline-none focus:border-primary w-64" placeholder="Search telemetry, zones, agents..." type="text"/>
+</div>
+<button class="relative text-on-surface-variant hover:text-on-surface p-2 rounded-lg hover:bg-surface-variant">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-primary rounded-full"></span>
+</button>
+<div class="flex items-center space-x-space-sm pl-space-sm border-l border-outline-variant">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-xs">
+          OP
+        </div>
+<div class="hidden lg:block text-left">
+<div class="text-xs font-semibold text-on-surface">Operator Avatar</div>
+<div class="text-[10px] text-on-surface-variant">Command Center</div>
+</div>
+</div>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<!-- SideNavBar -->
+<aside class="flex flex-col w-64 h-full bg-surface-container border-r border-outline-variant p-space-md z-40 select-none shrink-0 hidden md:flex">
+<div class="flex items-center space-x-space-sm px-space-xs mb-space-lg">
+<div class="w-8 h-8 rounded-xl bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined">smart_toy</span>
+</div>
+<div>
+<h1 class="text-headline-md font-headline-md font-bold text-primary">FestiSense</h1>
+<p class="text-[11px] text-on-surface-variant">Command Center</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1 overflow-y-auto pr-1">
+<a class="flex items-center space-x-space-md px-space-md py-2.5 text-on-surface-variant hover:text-on-surface rounded-xl hover:bg-surface-variant text-sm transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-lg">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center space-x-space-md px-space-md py-2.5 text-on-surface-variant hover:text-on-surface rounded-xl hover:bg-surface-variant text-sm transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-lg">map</span>
+<span>Live Crowd Map</span>
+</a>
+<a class="flex items-center space-x-space-md px-space-md py-2.5 text-on-surface-variant hover:text-on-surface rounded-xl hover:bg-surface-variant text-sm transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-lg">trending_up</span>
+<span>Crowd Prediction</span>
+</a>
+<a class="flex items-center space-x-space-md px-space-md py-2.5 text-on-surface-variant hover:text-on-surface rounded-xl hover:bg-surface-variant text-sm transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-lg">navigation</span>
+<span>Smart Route Planner</span>
+</a>
+<a class="flex items-center space-x-space-md px-space-md py-2.5 bg-primary-container text-on-primary-container font-semibold rounded-xl text-sm transition-all duration-200 shadow-sm" href="#">
+<span class="material-symbols-outlined text-lg">smart_toy</span>
+<span>AI Festival Agent</span>
+</a>
+<a class="flex items-center space-x-space-md px-space-md py-2.5 text-on-surface-variant hover:text-on-surface rounded-xl hover:bg-surface-variant text-sm transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-lg">warning</span>
+<span>Incident Management</span>
+</a>
+<a class="flex items-center space-x-space-md px-space-md py-2.5 text-on-surface-variant hover:text-on-surface rounded-xl hover:bg-surface-variant text-sm transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-lg">bar_chart</span>
+<span>Analytics & Reports</span>
+</a>
+<a class="flex items-center space-x-space-md px-space-md py-2.5 text-on-surface-variant hover:text-on-surface rounded-xl hover:bg-surface-variant text-sm transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-lg">notifications</span>
+<span>Notifications</span>
+</a>
+<a class="flex items-center space-x-space-md px-space-md py-2.5 text-on-surface-variant hover:text-on-surface rounded-xl hover:bg-surface-variant text-sm transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-lg">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+<div class="pt-space-md border-t border-outline-variant mt-auto">
+<div class="flex items-center justify-between text-xs text-on-surface-variant px-space-xs">
+<span>Cluster ID</span>
+<span class="font-mono text-secondary">us-east-1a</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Workspace -->
+<main class="flex-1 flex overflow-hidden bg-background">
+<!-- Left-side conversation history panel -->
+<aside class="w-80 bg-surface-container-low border-r border-outline-variant flex flex-col shrink-0 hidden lg:flex">
+<div class="p-space-md border-b border-outline-variant flex items-center justify-between">
+<span class="text-headline-sm font-headline-sm text-on-surface font-semibold">Active Sessions</span>
+<button class="bg-primary-container text-on-primary-container px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center space-x-1 hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-sm">add</span>
+<span>New Chat</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto p-space-sm space-y-1">
+<!-- Active session item -->
+<div class="p-space-md rounded-xl bg-surface-container-high border border-outline-variant/50 cursor-pointer shadow-sm relative">
+<div class="flex items-center justify-between mb-1">
+<span class="text-xs font-mono text-secondary">09:42 AM</span>
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+</div>
+<p class="text-sm font-semibold text-on-surface line-clamp-1">Morning Crowd Influx Analysis</p>
+<p class="text-xs text-on-surface-variant line-clamp-1 mt-1">Analyzing edge TPU metrics for main gates...</p>
+</div>
+<!-- Inactive session items -->
+<div class="p-space-md rounded-xl hover:bg-surface-container cursor-pointer transition-colors border border-transparent">
+<div class="flex items-center justify-between mb-1">
+<span class="text-xs font-mono text-on-surface-variant">Yesterday</span>
+</div>
+<p class="text-sm text-on-surface line-clamp-1">Gingerbread Food Court Surge #104</p>
+<p class="text-xs text-on-surface-variant line-clamp-1 mt-1">Resolved: Rerouted 450 pax/min</p>
+</div>
+<div class="p-space-md rounded-xl hover:bg-surface-container cursor-pointer transition-colors border border-transparent">
+<div class="flex items-center justify-between mb-1">
+<span class="text-xs font-mono text-on-surface-variant">2 days ago</span>
+</div>
+<p class="text-sm text-on-surface line-clamp-1">Ice Rink Capacity Optimization</p>
+<p class="text-xs text-on-surface-variant line-clamp-1 mt-1">Max capacity threshold adjusted</p>
+</div>
+<div class="p-space-md rounded-xl hover:bg-surface-container cursor-pointer transition-colors border border-transparent">
+<div class="flex items-center justify-between mb-1">
+<span class="text-xs font-mono text-on-surface-variant">3 days ago</span>
+</div>
+<p class="text-sm text-on-surface line-clamp-1">Weather Impact Simulation - 18:00</p>
+<p class="text-xs text-on-surface-variant line-clamp-1 mt-1">Snowfall density projections</p>
+</div>
+</div>
+</aside>
+<!-- Central chat interface -->
+<section class="flex-1 flex flex-col h-full overflow-hidden bg-background">
+<!-- Chat header -->
+<div class="bg-surface-container/50 border-b border-outline-variant px-space-lg py-3 flex items-center justify-between shrink-0 backdrop-blur-md">
+<div class="flex items-center space-x-space-md">
+<div class="w-9 h-9 rounded-xl bg-primary-container/30 border border-primary/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">smart_toy</span>
+</div>
+<div>
+<div class="flex items-center space-x-2">
+<h2 class="text-headline-sm font-headline-sm text-on-surface font-bold">FestiSense AI Agent</h2>
+<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-secondary-container/20 text-secondary border border-secondary/30">Connected</span>
+</div>
+<p class="text-xs text-on-surface-variant mt-0.5">Powered by Strands Agents & Amazon Bedrock</p>
+</div>
+</div>
+<div class="flex items-center space-x-space-sm">
+<button class="p-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-colors" title="Agent Settings">
+<span class="material-symbols-outlined text-lg">tune</span>
+</button>
+<button class="p-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-colors" title="Export Log">
+<span class="material-symbols-outlined text-lg">download</span>
+</button>
+</div>
+</div>
+<!-- Quick suggested prompt chips -->
+<div class="px-space-lg py-3 bg-surface-container/20 border-b border-outline-variant/50 overflow-x-auto shrink-0 flex items-center space-x-space-sm">
+<button class="whitespace-nowrap px-3 py-1.5 rounded-full bg-surface-container border border-outline-variant text-xs text-on-surface hover:border-primary hover:text-primary transition-all flex items-center space-x-1.5">
+<span class="material-symbols-outlined text-sm text-secondary">bolt</span>
+<span>Which zone is becoming overcrowded?</span>
+</button>
+<button class="whitespace-nowrap px-3 py-1.5 rounded-full bg-surface-container border border-outline-variant text-xs text-on-surface hover:border-primary hover:text-primary transition-all flex items-center space-x-1.5">
+<span class="material-symbols-outlined text-sm text-secondary">alt_route</span>
+<span>Recommend an alternative entrance.</span>
+</button>
+<button class="whitespace-nowrap px-3 py-1.5 rounded-full bg-surface-container border border-outline-variant text-xs text-on-surface hover:border-primary hover:text-primary transition-all flex items-center space-x-1.5">
+<span class="material-symbols-outlined text-sm text-secondary">fastfood</span>
+<span>Analyze the food court congestion.</span>
+</button>
+<button class="whitespace-nowrap px-3 py-1.5 rounded-full bg-surface-container border border-outline-variant text-xs text-on-surface hover:border-primary hover:text-primary transition-all flex items-center space-x-1.5">
+<span class="material-symbols-outlined text-sm text-secondary">warning</span>
+<span>Summarize active incidents.</span>
+</button>
+<button class="whitespace-nowrap px-3 py-1.5 rounded-full bg-surface-container border border-outline-variant text-xs text-on-surface hover:border-primary hover:text-primary transition-all flex items-center space-x-1.5">
+<span class="material-symbols-outlined text-sm text-secondary">route</span>
+<span>Suggest the best accessible visitor route.</span>
+</button>
+</div>
+<!-- Conversation flow container -->
+<div class="flex-1 overflow-y-auto p-space-lg space-y-space-lg">
+<!-- User Message -->
+<div class="flex items-start justify-end space-x-space-md">
+<div class="max-w-xl bg-primary-container text-on-primary-container rounded-2xl rounded-tr-sm px-space-md py-3 shadow-md">
+<p class="text-sm">The main entrance is becoming crowded. What should we do?</p>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center text-xs font-semibold shrink-0">
+              OP
+            </div>
+</div>
+<!-- AI Agent Response Card -->
+<div class="flex items-start space-x-space-md">
+<div class="w-8 h-8 rounded-xl bg-primary-container flex items-center justify-center text-on-primary-container shrink-0 mt-1">
+<span class="material-symbols-outlined text-sm">smart_toy</span>
+</div>
+<div class="max-w-2xl bg-[#111D32] border border-outline-variant rounded-2xl rounded-tl-sm p-space-lg shadow-lg space-y-space-md">
+<!-- Response Text -->
+<p class="text-sm text-on-surface leading-relaxed">
+                The main entrance is approaching its capacity (78% -> 91% predicted in 15m). The west entrance currently has spare capacity. I recommend redirecting incoming visitors after organizer approval.
+              </p>
+<!-- Data references -->
+<div class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-3 space-y-2">
+<div class="text-xs font-semibold text-secondary flex items-center space-x-1.5">
+<span class="material-symbols-outlined text-sm">analytics</span>
+<span>Telemetry & Sensor Verification</span>
+</div>
+<div class="grid grid-cols-2 gap-2 text-xs font-mono text-on-surface-variant">
+<div class="bg-surface-container/50 p-2 rounded border border-outline-variant/30">
+<span class="text-secondary block">Stream</span> Edge TPU telemetry stream
+                  </div>
+<div class="bg-surface-container/50 p-2 rounded border border-outline-variant/30">
+<span class="text-secondary block">Source</span> Sensor MP-01 (Gate A)
+                  </div>
+</div>
+</div>
+<!-- Recommended Action Banner -->
+<div class="bg-primary/5 border border-primary/20 rounded-xl p-3 flex items-center justify-between">
+<div>
+<div class="text-xs font-semibold text-primary">Recommended Action</div>
+<div class="text-sm font-bold text-on-surface mt-0.5">Deploy Preventative Gate B Diversion</div>
+</div>
+<span class="px-2.5 py-1 rounded bg-primary/20 text-primary text-xs font-mono">Confidence: 98.4%</span>
+</div>
+<!-- Approval Buttons -->
+<div class="flex items-center space-x-space-sm pt-1">
+<button class="bg-primary-container hover:bg-primary text-on-primary-container px-4 py-2 rounded-xl text-xs font-semibold flex items-center space-x-1.5 transition-all shadow-md">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+<span>Approve & Broadcast Diversion</span>
+</button>
+<button class="bg-surface-container hover:bg-surface-variant text-on-surface-variant hover:text-on-surface border border-outline-variant px-4 py-2 rounded-xl text-xs font-semibold transition-all">
+                  Dismiss
+                </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Input bar at bottom -->
+<div class="p-space-lg bg-surface-container/50 border-t border-outline-variant shrink-0 backdrop-blur-md">
+<div class="relative flex items-center">
+<textarea class="w-full bg-background border border-outline-variant rounded-xl pl-4 pr-24 py-3 text-sm text-on-surface placeholder-on-surface-variant focus:outline-none focus:border-primary resize-none shadow-inner" placeholder="Ask FestiSense AI Agent for operational insights, telemetry data, or emergency procedures..." rows="1"></textarea>
+<div class="absolute right-2 flex items-center space-x-1">
+<button class="p-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant rounded-lg transition-colors" title="Attach context">
+<span class="material-symbols-outlined text-lg">attach_file</span>
+</button>
+<button class="bg-primary-container hover:bg-primary text-on-primary-container p-2 rounded-lg transition-colors flex items-center justify-center shadow-sm" title="Send Prompt">
+<span class="material-symbols-outlined text-lg">send</span>
+</button>
+</div>
+</div>
+<div class="flex items-center justify-between mt-2 px-1 text-[11px] text-on-surface-variant font-mono">
+<span>Model: Claude 3.5 Sonnet via Amazon Bedrock</span>
+<span>Press Shift+Enter for new line</span>
+</div>
+</div>
+</section>
+<!-- Right-side Context & Insights Panel -->
+<aside class="w-80 bg-surface-container-low border-l border-outline-variant flex flex-col shrink-0 hidden xl:flex">
+<div class="p-space-md border-b border-outline-variant flex items-center justify-between">
+<span class="text-headline-sm font-headline-sm text-on-surface font-semibold">Context & Insights</span>
+<span class="material-symbols-outlined text-on-surface-variant text-base">info</span>
+</div>
+<div class="flex-1 overflow-y-auto p-space-md space-y-space-md">
+<!-- AI Reasoning Confidence Card -->
+<div class="bg-[#111D32] border border-outline-variant rounded-xl p-space-md shadow-sm space-y-3">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider">AI Reasoning Confidence</span>
+<span class="text-xs font-mono text-secondary bg-secondary/10 px-2 py-0.5 rounded border border-secondary/20">Optimal</span>
+</div>
+<div class="flex items-baseline space-x-2">
+<span class="text-display-lg font-display-lg text-on-surface">98.4%</span>
+<span class="text-xs text-emerald-400 font-medium">+0.6% from baseline</span>
+</div>
+<!-- Progress bar -->
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-gradient-to-r from-primary to-secondary h-full rounded-full" style="width: 98.4%"></div>
+</div>
+</div>
+<!-- Active Sector Telemetry Module -->
+<div class="bg-[#111D32] border border-outline-variant rounded-xl p-space-md shadow-sm space-y-3">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider">Active Sector Telemetry</span>
+<span class="material-symbols-outlined text-sm text-secondary">sensors</span>
+</div>
+<div class="space-y-2">
+<div class="bg-surface-container/50 p-2.5 rounded-lg border border-outline-variant/40 flex items-center justify-between">
+<div>
+<div class="text-xs font-semibold text-on-surface">Main Gate Influx</div>
+<div class="text-[11px] text-on-surface-variant font-mono">Sensor MP-01</div>
+</div>
+<div class="text-right">
+<div class="text-sm font-bold text-amber-400 font-mono">91% cap</div>
+<div class="text-[10px] text-amber-400/80">Surging</div>
+</div>
+</div>
+<div class="bg-surface-container/50 p-2.5 rounded-lg border border-outline-variant/40 flex items-center justify-between">
+<div>
+<div class="text-xs font-semibold text-on-surface">West Gate Flow</div>
+<div class="text-[11px] text-on-surface-variant font-mono">Sensor MP-02</div>
+</div>
+<div class="text-right">
+<div class="text-sm font-bold text-emerald-400 font-mono">42% cap</div>
+<div class="text-[10px] text-emerald-400/80">Optimal</div>
+</div>
+</div>
+<div class="bg-surface-container/50 p-2.5 rounded-lg border border-outline-variant/40 flex items-center justify-between">
+<div>
+<div class="text-xs font-semibold text-on-surface">North Zone Density</div>
+<div class="text-[11px] text-on-surface-variant font-mono">Grid Matrix N-4</div>
+</div>
+<div class="text-right">
+<div class="text-sm font-bold text-secondary font-mono">68% cap</div>
+<div class="text-[10px] text-on-surface-variant">Stable</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Active Tools Executed -->
+<div class="bg-[#111D32] border border-outline-variant rounded-xl p-space-md shadow-sm space-y-3">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider">Active Tools Executed</span>
+<span class="material-symbols-outlined text-sm text-primary">terminal</span>
+</div>
+<div class="space-y-1.5 font-mono text-xs">
+<div class="flex items-center space-x-2 text-on-surface bg-surface-container/60 p-2 rounded border border-outline-variant/30">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="truncate">query_telemetry_vector</span>
+</div>
+<div class="flex items-center space-x-2 text-on-surface bg-surface-container/60 p-2 rounded border border-outline-variant/30">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="truncate">predict_occupancy_15m</span>
+</div>
+<div class="flex items-center space-x-2 text-on-surface bg-surface-container/60 p-2 rounded border border-outline-variant/30">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="truncate">evaluate_gate_capacity</span>
+</div>
+</div>
+</div>
+</div>
+</aside>
+</main>
+</div>
+</body></html>
